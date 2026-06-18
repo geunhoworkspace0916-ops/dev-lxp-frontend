@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://capstone-project-lxp.duckdns.org/api/:path*"
+    },
+    {
+      "source": "/oauth2/:path*",
+      "destination": "https://capstone-project-lxp.duckdns.org/oauth2/:path*"
+    },
+    {
+      "source": "/((?!api|oauth2).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

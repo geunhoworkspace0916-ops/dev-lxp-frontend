@@ -1,0 +1,348 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 0 4px 40px;
+}
+
+/* ─── Info Banner ─── */
+.infoBanner {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 14px;
+    padding: 16px 20px;
+}
+
+.infoIcon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.infoBanner strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.infoBanner p {
+    font-size: 0.82rem;
+    color: var(--text-tertiary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ─── Section ─── */
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sectionHeader.clickable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.sectionTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.sectionCount {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    background: var(--alpha-white-06);
+    border-radius: 99px;
+    padding: 2px 10px;
+}
+
+.completedToggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chevron {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.chevronOpen {
+    transform: rotate(180deg);
+}
+
+/* ─── Card Grid ─── */
+.cardGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+/* ─── Quest Card ─── */
+.questCard {
+    background: var(--glass-surface-sidebar);
+    border: 1px solid var(--alpha-white-07);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    backdrop-filter: blur(20px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.questCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+}
+
+.questCard.cat-algo::before { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+.questCard.cat-arch::before { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+.questCard.cat-perf::before { background: linear-gradient(90deg, #f97316, #eab308); }
+.questCard.cat-cs::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
+.questCard.cat-collab::before { background: linear-gradient(90deg, #ec4899, #f43f5e); }
+.questCard.cat-ui::before { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
+
+.questCard:hover {
+    transform: translateY(-2px);
+    border-color: var(--alpha-white-12);
+}
+
+/* ─── Card Top ─── */
+.cardTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cardTopLeft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ─── Category Badge ─── */
+.categoryBadge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.02em;
+}
+
+.categoryBadge.cat-algo { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
+.categoryBadge.cat-arch { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.25); }
+.categoryBadge.cat-perf { background: rgba(249, 115, 22, 0.15); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.25); }
+.categoryBadge.cat-cs { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+.categoryBadge.cat-collab { background: rgba(236, 72, 153, 0.15); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.25); }
+.categoryBadge.cat-ui { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.25); }
+
+/* ─── Expiry Badge ─── */
+.expiryBadge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--alpha-white-06);
+    color: var(--text-tertiary);
+    border: 1px solid var(--alpha-white-08);
+}
+
+.expiryBadge.urgent {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.25);
+    animation: blink 1.5s infinite;
+}
+
+.expiryBadge.expired {
+    background: rgba(100, 100, 100, 0.15);
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ─── XP Badge ─── */
+.xpBadge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.1);
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+/* ─── Card Content ─── */
+.cardTitle {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.cardDesc {
+    font-size: 0.82rem;
+    color: var(--text-tertiary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.relatedMs {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    background: var(--alpha-white-04);
+    border-radius: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--alpha-white-06);
+    display: inline-block;
+    align-self: flex-start;
+}
+
+/* ─── Card Actions ─── */
+.cardActions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.acceptBtn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent-gradient);
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.acceptBtn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+.declineBtn {
+    padding: 10px 16px;
+    border: 1px solid var(--alpha-white-10);
+    border-radius: 10px;
+    background: var(--alpha-white-04);
+    color: var(--text-tertiary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.declineBtn:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.05);
+}
+
+/* ─── Accepted Notice ─── */
+.acceptedNotice {
+    font-size: 0.78rem;
+    color: #818cf8;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: auto;
+}
+
+/* ─── Empty State ─── */
+.emptyState {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-tertiary);
+    font-size: 0.88rem;
+    background: var(--alpha-white-02);
+    border-radius: 14px;
+    border: 1px dashed var(--alpha-white-06);
+}
+
+/* ─── Completed List ─── */
+.completedList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.completedRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--alpha-white-02);
+    border-radius: 10px;
+    border: 1px solid var(--alpha-white-05);
+    gap: 12px;
+}
+
+.completedLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.completedRight {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.categoryDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.categoryDot.cat-algo { background: #3b82f6; }
+.categoryDot.cat-arch { background: #6366f1; }
+.categoryDot.cat-perf { background: #f97316; }
+.categoryDot.cat-cs { background: #10b981; }
+.categoryDot.cat-collab { background: #ec4899; }
+.categoryDot.cat-ui { background: #06b6d4; }
+
+.completedTitle {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+}
+
+.completedXp {
+    font-size: 0.78rem;
+    color: #fbbf24;
+    font-weight: 700;
+}

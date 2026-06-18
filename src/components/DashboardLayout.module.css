@@ -1,0 +1,76 @@
+.dashboardContainer {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    padding: 16px;
+    gap: 16px;
+}
+
+.mainContent {
+    flex: 1;
+    background: var(--glass-surface-main);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-top: var(--glass-border-light);
+    border-radius: 24px;
+    padding: 40px;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: var(--glass-shadow-large);
+}
+
+/* Custom Scrollbar for Webkit inside mainContent */
+.mainContent::-webkit-scrollbar {
+    width: 8px;
+}
+
+.mainContent::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.mainContent::-webkit-scrollbar-thumb {
+    background: var(--alpha-white-10);
+    border-radius: 10px;
+}
+
+:global(body.light-theme) .mainContent::-webkit-scrollbar-thumb {
+    background: rgba(125, 125, 125, 0.2);
+}
+
+.resetPrototypeBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 32px;
+    background: var(--alpha-white-05);
+    border: 1px solid var(--alpha-white-10);
+    color: var(--alpha-white-30);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    z-index: 10000;
+    transition: all 0.2s;
+    letter-spacing: -0.02em;
+}
+
+.resetPrototypeBtn:hover {
+    background: var(--alpha-white-15);
+    color: var(--text-primary);
+    border-color: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+:global(body.light-theme) .resetPrototypeBtn {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: rgba(0, 0, 0, 0.3);
+}
+
+:global(body.light-theme) .resetPrototypeBtn:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: rgba(0, 0, 0, 0.8);
+}

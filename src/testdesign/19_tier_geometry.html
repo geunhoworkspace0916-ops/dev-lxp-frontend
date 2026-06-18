@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19. Precision Geometry</title>
+    <style>
+        :root {
+            --bg: #09090b;
+            --t1: #a1a1aa; --t1-alt: #52525b;
+            --t2: #ea580c; --t2-alt: #9a3412;
+            --t3: #94a3b8; --t3-alt: #e2e8f0;
+            --t4: #eab308; --t4-alt: #fef08a;
+            --t5: #10b981; --t5-alt: #059669;
+            --t6: #ec4899; --t6-alt: #8b5cf6;
+        }
+        body { background: var(--bg); color: #fff; font-family: -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 60px; margin: 0; min-height: 100vh;}
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 70px; max-width: 900px; }
+        .card { display: flex; flex-direction: column; align-items: center; }
+        .title { font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 30px; color: #a1a1aa; font-weight: 600;}
+        
+        .avatar-box {
+            position: relative; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center;
+        }
+        .avatar {
+            width: 82px; height: 82px; border-radius: 50%; background: url('https://avatars.githubusercontent.com/u/9919?v=4') center/cover;
+            position: relative; z-index: 10;
+        }
+
+        /* The Geometry Arcs */
+        .arc {
+            position: absolute; border-radius: 50%;
+            border: 2px solid transparent;
+            box-sizing: border-box;
+        }
+
+        /* Outer Arc */
+        .arc-1 {
+            width: 100%; height: 100%; top: 0; left: 0;
+            border-top-color: currentColor; border-right-color: currentColor;
+            opacity: 0.8;
+            animation: spin 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        /* Middle Arc */
+        .arc-2 {
+            width: 110%; height: 110%; top: -5%; left: -5%;
+            border-bottom-color: currentColor; border-left-color: currentColor;
+            opacity: 0.4;
+            animation: spin 12s cubic-bezier(0.4, 0, 0.2, 1) infinite reverse;
+        }
+
+        /* Inner Accent */
+        .arc-3 {
+            width: 90%; height: 90%; top: 5%; left: 5%;
+            border-top-color: currentColor;
+            opacity: 1;
+            animation: spin 4s linear infinite;
+        }
+
+        /* Dash Pattern for GM */
+        .dashed { border-style: dashed !important; border-width: 3px !important; }
+
+        .c1 .arc { color: var(--t1); filter: drop-shadow(0 0 5px var(--t1-alt)); }
+        .c2 .arc { color: var(--t2); filter: drop-shadow(0 0 8px var(--t2-alt)); }
+        .c3 .arc { color: var(--t3); filter: drop-shadow(0 0 10px var(--t3-alt)); }
+        .c4 .arc { color: var(--t4); filter: drop-shadow(0 0 12px var(--t4-alt)); }
+        .c5 .arc { color: var(--t5); filter: drop-shadow(0 0 15px var(--t5-alt)); }
+        .c6 .arc { color: var(--t6); filter: drop-shadow(0 0 20px var(--t6-alt)); }
+        .c6 .arc-2 { color: var(--t6-alt); }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <h2 style="font-weight:400; letter-spacing:3px; margin-bottom: 60px;">19. PRECISION GEOMETRY</h2>
+    <div class="grid">
+        <div class="card c1"><div class="avatar-box"><div class="arc arc-1"></div><div class="arc arc-2"></div><div class="arc arc-3"></div><div class="avatar"></div></div><div class="title">Iron</div></div>
+        <div class="card c2"><div class="avatar-box"><div class="arc arc-1"></div><div class="arc arc-2"></div><div class="arc arc-3"></div><div class="avatar"></div></div><div class="title">Bronze</div></div>
+        <div class="card c3"><div class="avatar-box"><div class="arc arc-1"></div><div class="arc arc-2"></div><div class="arc arc-3"></div><div class="avatar"></div></div><div class="title">Silver</div></div>
+        <div class="card c4"><div class="avatar-box"><div class="arc arc-1"></div><div class="arc arc-2"></div><div class="arc arc-3"></div><div class="avatar"></div></div><div class="title">Gold</div></div>
+        <div class="card c5"><div class="avatar-box"><div class="arc arc-1"></div><div class="arc arc-2"></div><div class="arc arc-3"></div><div class="avatar"></div></div><div class="title">Platinum</div></div>
+        <div class="card c6"><div class="avatar-box"><div class="arc arc-1 dashed"></div><div class="arc arc-2"></div><div class="arc arc-3 dashed"></div><div class="avatar"></div></div><div class="title">Grandmaster</div></div>
+    </div>
+</body>
+</html>

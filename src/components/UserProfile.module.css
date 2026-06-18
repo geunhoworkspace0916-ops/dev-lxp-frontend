@@ -1,0 +1,209 @@
+.container {
+    position: relative;
+}
+
+.userProfile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--glass-surface-card);
+    border-radius: 20px;
+    border: var(--glass-border-widget);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    position: relative;
+    z-index: 10;
+}
+
+.userProfile:hover {
+    background: var(--widget-hover-bg);
+    border-color: var(--alpha-white-20);
+    transform: translateY(-1px);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #fff;
+    overflow: hidden;
+}
+
+.avatarImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.userInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 120px;
+}
+
+.nameRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.userName {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.levelBadge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    color: var(--accent-color);
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.xpBox {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.xpGauge {
+    width: 100%;
+    height: 4px;
+    background: var(--alpha-white-05);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.xpFill {
+    height: 100%;
+    background: var(--accent-gradient);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+.xpShimmer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    animation: shimmer 2s infinite linear;
+}
+
+.xpText {
+    color: var(--text-tertiary);
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-align: right;
+}
+
+@keyframes shimmer {
+    100% {
+        left: 200%;
+    }
+}
+
+.chevron {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    transition: transform 0.2s ease;
+}
+
+.chevronUp {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 180px;
+    background: var(--glass-surface-base);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: var(--glass-border-strong);
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.menuItem {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: none;
+    border: none;
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s ease;
+}
+
+.menuItem:hover {
+    background: var(--glass-surface-card);
+}
+
+.divider {
+    height: 1px;
+    background: var(--glass-border-base);
+    margin: 6px 4px;
+}
+
+.menuIcon {
+    font-size: 1.1rem;
+}
+
+.logoutBtn {
+    color: #ef4444;
+}
+
+.logoutBtn:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.emblem {
+    font-size: 1rem;
+    margin-right: 4px;
+}
+
+/* Customization Styles */
+.borderNeon { border: 2px solid #00f2ff !important; box-shadow: 0 0 10px rgba(0, 242, 255, 0.4); }
+.borderGold { border: 2px solid #ffd700 !important; box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+.borderRainbow { 
+    border: 2px solid transparent !important;
+    background: linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+                linear-gradient(45deg, #f06, #4a90e2) border-box !important;
+}
+
+.glowCyan { box-shadow: 0 0 20px rgba(0, 242, 255, 0.3) !important; }
+.glowViolet { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3) !important; }

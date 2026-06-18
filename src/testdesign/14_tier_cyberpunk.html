@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevXP Tiers - Cyberpunk Neon</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --t1: #a1a1aa; /* Iron */
+            --t2: #d97706; /* Bronze */
+            --t3: #94a3b8; /* Silver */
+            --t4: #eab308; /* Gold */
+            --t5: #06b6d4; /* Platinum */
+            --t6: #f43f5e; /* Grandmaster */
+        }
+        body {
+            background-color: var(--bg-color);
+            background-image: linear-gradient(0deg, rgba(0, 255, 0, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 0, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #fff; font-family: 'Fira Code', monospace;
+            display: flex; flex-direction: column; align-items: center; padding: 50px;
+        }
+        .header { text-align: center; margin-bottom: 50px; text-transform: uppercase; letter-spacing: 5px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; max-width: 1000px; }
+        
+        .card {
+            background: rgba(10, 10, 10, 0.9); border: 1px solid #333;
+            padding: 30px; display: flex; flex-direction: column; align-items: center;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            position: relative;
+        }
+        .card::before { content: ''; position: absolute; left: 0; bottom: 0; width: 30px; height: 3px; }
+        
+        /* Hexagon Avatars */
+        .avatar-box {
+            width: 100px; height: 100px; position: relative; margin-bottom: 30px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .avatar-img {
+            width: 86px; height: 86px;
+            background: url('https://avatars.githubusercontent.com/u/9919?v=4') center/cover;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            position: relative; z-index: 10;
+        }
+
+        .border { position: absolute; width: 100%; height: 100%; }
+        .title { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; text-transform: uppercase; }
+        
+        /* T1 Iron */
+        .card-1 { border-color: rgba(161, 161, 170, 0.3); } .card-1::before { background: var(--t1); }
+        .t1-border { background: var(--t1); filter: drop-shadow(0 0 5px var(--t1)); }
+        .t1-text { color: var(--t1); text-shadow: 0 0 5px var(--t1); }
+
+        /* T2 Bronze */
+        .card-2 { border-color: rgba(217, 119, 6, 0.3); } .card-2::before { background: var(--t2); }
+        .t2-border { background: var(--t2); filter: drop-shadow(0 0 10px var(--t2)); }
+        .t2-text { color: var(--t2); text-shadow: 0 0 10px var(--t2); }
+
+        /* T3 Silver */
+        .card-3 { border-color: rgba(148, 163, 184, 0.4); } .card-3::before { background: var(--t3); }
+        .t3-border { background: var(--t3); box-shadow: 0 0 15px var(--t3); animation: pulse-border 2s infinite; }
+        .t3-text { color: #cbd5e1; text-shadow: 0 0 15px var(--t3); }
+
+        /* T4 Gold */
+        .card-4 { border-color: rgba(234, 179, 8, 0.5); } .card-4::before { background: var(--t4); }
+        .t4-border { background: var(--t4); filter: drop-shadow(0 0 20px var(--t4)); }
+        .t4-border::after { content: ''; position: absolute; width: 120%; height: 120%; top:-10%; left:-10%; border: 1px solid var(--t4); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); animation: spin-hex 4s linear infinite; }
+        .t4-text { color: #fef08a; text-shadow: 0 0 20px var(--t4); }
+
+        /* T5 Platinum */
+        .card-5 { border-color: rgba(6, 182, 212, 0.5); } .card-5::before { background: var(--t5); }
+        .t5-border { background: var(--t5); filter: drop-shadow(0 0 30px var(--t5)); animation: glitch 0.5s infinite; }
+        .t5-text { color: #a5f3fc; text-shadow: 0 0 25px var(--t5); }
+
+        /* T6 Grandmaster */
+        .card-6 { border-color: rgba(244, 63, 94, 0.6); box-shadow: inset 0 0 20px rgba(244,63,94,0.1); } .card-6::before { background: var(--t6); }
+        .t6-border { background: linear-gradient(45deg, var(--t6), #8b5cf6, var(--t6)); background-size: 200%; filter: drop-shadow(0 0 40px var(--t6)); animation: bg-shift 1s linear infinite; }
+        .t6-border::before { content: ''; position: absolute; width: 130%; height: 130%; top:-15%; left:-15%; border: 2px dashed var(--t6); border-radius: 50%; animation: spin 2s linear infinite; }
+        .t6-text { color: #fda4af; text-shadow: 0 0 30px var(--t6), 0 0 60px #8b5cf6; }
+
+        @keyframes pulse-border { 0%, 100% { opacity: 0.8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+        @keyframes spin-hex { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes bg-shift { 100% { background-position: 200%; } }
+        @keyframes glitch { 0% { transform: translate(0) skew(0); } 20% { transform: translate(-2px, 1px) skew(-2deg); } 40% { transform: translate(2px, -1px) skew(2deg); } 60% { transform: translate(0) skew(0); } 100% { transform: translate(0) skew(0); } }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Variation 14</h1>
+        <p>Cyberpunk Neon Hexagons</p>
+    </div>
+    <div class="grid">
+        <div class="card card-1">
+            <div class="avatar-box"><div class="border t1-border"></div><div class="avatar-img"></div></div>
+            <div class="title t1-text">Iron</div>
+        </div>
+        <div class="card card-2">
+            <div class="avatar-box"><div class="border t2-border"></div><div class="avatar-img"></div></div>
+            <div class="title t2-text">Bronze</div>
+        </div>
+        <div class="card card-3">
+            <div class="avatar-box"><div class="border t3-border"></div><div class="avatar-img"></div></div>
+            <div class="title t3-text">Silver</div>
+        </div>
+        <div class="card card-4">
+            <div class="avatar-box"><div class="border t4-border"></div><div class="avatar-img"></div></div>
+            <div class="title t4-text">Gold</div>
+        </div>
+        <div class="card card-5">
+            <div class="avatar-box"><div class="border t5-border"></div><div class="avatar-img"></div></div>
+            <div class="title t5-text">Platinum</div>
+        </div>
+        <div class="card card-6">
+            <div class="avatar-box"><div class="border t6-border"></div><div class="avatar-img"></div></div>
+            <div class="title t6-text">Grandmaster</div>
+        </div>
+    </div>
+</body>
+</html>

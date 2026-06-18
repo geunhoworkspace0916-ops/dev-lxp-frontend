@@ -1,0 +1,309 @@
+.heroSection {
+    flex: 1.2;
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.heroDecoration {
+    position: absolute;
+    width: 200px;
+    height: 100px;
+    background: var(--glass-surface-card);
+    border: var(--glass-border);
+    border-radius: 20px;
+    transform: rotate(-15deg);
+    top: -20px;
+    left: -30px;
+    backdrop-filter: blur(10px);
+    z-index: -1;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.brandIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #818cf8, #4f46e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+.brandIcon svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--svg-fill);
+}
+
+.brandName {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.heroSection h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.heroSection p {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 440px;
+}
+
+.featureList {
+    margin-top: 24px;
+    list-style: none;
+    color: var(--text-secondary);
+    padding: 0;
+}
+
+.featureList li {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+.authSection {
+    flex: 1;
+    padding: 80px 60px;
+    background: var(--glass-surface-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: var(--glass-border);
+    position: relative;
+}
+
+.themeToggleWrapper {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+}
+
+.loginCard {
+    width: 100%;
+    max-width: 360px;
+}
+
+.loginCard h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.loginCard p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.inputGroup {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.inputGroup label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+.inputWrapper {
+    position: relative;
+}
+
+.inputWrapper input {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--glass-surface-input);
+    border: var(--glass-border);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.inputWrapper input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.inputWrapper input:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+.inputWrapper input:focus {
+    background: var(--glass-surface-input-focus);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.authActions {
+    margin: 32px 0 24px;
+}
+
+.githubMainBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px;
+    background: #24292f;
+    color: #fff;
+    border: 1px solid var(--alpha-white-10);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.githubMainBtn:hover {
+    background: #1a1e22;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    border-color: var(--alpha-white-20);
+}
+
+.githubMainBtn svg {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.optionsGroup {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    font-size: 0.875rem;
+}
+
+.checkboxWrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.checkboxWrapper input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    background: var(--glass-surface-input);
+    border: var(--glass-border);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.checkboxWrapper input[type="checkbox"]:checked {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.checkboxWrapper input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.forgotPassword {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.forgotPassword:hover {
+    color: var(--text-primary);
+}
+
+.loginBtn {
+    width: 100%;
+    padding: 16px;
+    background: var(--btn-bg);
+    border: var(--glass-border-light);
+    border-radius: 16px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+}
+
+.loginBtn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--alpha-white-20), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s;
+}
+
+.loginBtn:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.loginBtn:hover::before {
+    left: 150%;
+}
+
+
+
+@media (max-width: 900px) {
+    .heroSection {
+        padding: 50px 40px 30px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .authSection {
+        padding: 30px 40px 50px;
+        border-left: none;
+        border-top: var(--glass-border);
+    }
+}

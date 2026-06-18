@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevXP Premium Badges Showcase</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        :root {
+            --bg-deep: #050508;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --glass-bg: rgba(20, 20, 30, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-blur: blur(20px);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        /* ─── Background Ambient ─── */
+        .ambient-glow {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15), transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.1), transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.05), transparent 60%);
+            filter: blur(80px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* ─── Grid Layout ─── */
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        /* ─── Generic Glass Card ─── */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            background: rgba(30, 30, 45, 0.6);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* ─── Badge Info Texts ─── */
+        .badge-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+        .badge-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ─── Shared Badge Icon Wrapper ─── */
+        .badge-icon-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+
+        /* ==========================================================
+           🎨 10 UNIQUE BADGE DESIGNS 
+           ========================================================== */
+
+        /* 1. Genesis (첫 발자국) */
+        .badge-genesis .badge-icon-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.1));
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            box-shadow: inset 0 0 15px rgba(245, 158, 11, 0.2), 0 0 20px rgba(245, 158, 11, 0);
+        }
+        .badge-genesis:hover .badge-icon-box {
+            box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.5), 0 0 30px rgba(245, 158, 11, 0.4);
+            transform: translateY(-5px);
+        }
+        .badge-genesis .icon { transition: transform 0.4s ease; }
+        .badge-genesis:hover .icon { transform: translateY(-8px) scale(1.1); }
+
+        /* 2. Streak Master (잔디 관리자) */
+        @keyframes neonPulse {
+            0% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.2), inset 0 0 10px rgba(16, 185, 129, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.6), inset 0 0 20px rgba(16, 185, 129, 0.5); }
+            100% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.2), inset 0 0 10px rgba(16, 185, 129, 0.2); }
+        }
+        .badge-streak .badge-icon-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid rgba(16, 185, 129, 0.4);
+        }
+        .badge-streak:hover .badge-icon-box {
+            animation: neonPulse 1.5s infinite;
+            border-color: #34d399;
+        }
+
+        /* 3. Clean Coder (클린 코드 수호자) */
+        .badge-clean .badge-icon-box {
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        .badge-clean .badge-icon-box::after {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.8), rgba(255,255,255,0));
+            transform: skewX(-25deg);
+        }
+        .badge-clean:hover .badge-icon-box::after {
+            left: 200%; transition: left 0.7s ease-in-out;
+        }
+        .badge-clean:hover .badge-icon-box {
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+            border-color: #38bdf8;
+        }
+
+        /* 4. Security Sheriff (보안관) */
+        .badge-security .badge-icon-box {
+            background: radial-gradient(circle, rgba(30, 58, 138, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            border: 2px solid #fbbf24;
+            border-radius: 50% 50% 10px 10px; /* Shield shape approx */
+            box-shadow: inset 0 0 0px rgba(251, 191, 36, 0);
+        }
+        .badge-security:hover .badge-icon-box {
+            box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.8), 0 0 25px rgba(251, 191, 36, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* 5. Refactoring Ninja (리팩토링 장인) */
+        @keyframes rotateMagic {
+            100% { transform: rotate(360deg); }
+        }
+        .badge-refactor .badge-icon-box {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px dashed rgba(167, 139, 250, 0.6);
+            border-radius: 50%; /* Magic circle */
+        }
+        .badge-refactor:hover .badge-icon-box {
+            animation: rotateMagic 4s linear infinite;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5), inset 0 0 20px rgba(139, 92, 246, 0.3);
+            border: 2px dashed #a78bfa;
+        }
+        .badge-refactor .icon { display: block; }
+        .badge-refactor:hover .icon { animation: rotateMagic 4s linear infinite reverse; /* Keep icon upright */ }
+
+        /* 6. Night Owl (부엉이 개발자) */
+        .badge-night .badge-icon-box {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Starlight particles */
+        .badge-night .badge-icon-box::before {
+            content: ''; position: absolute; width: 2px; height: 2px; background: white;
+            box-shadow: 10px 10px white, 30px 20px white, 60px 10px white, 50px 60px white, 20px 50px white, 70px 40px white;
+            opacity: 0.3; transition: all 0.5s;
+        }
+        .badge-night:hover .badge-icon-box { border-color: #fde047; box-shadow: 0 0 20px rgba(253, 224, 71, 0.2); }
+        .badge-night:hover .badge-icon-box::before { opacity: 1; transform: translateY(-5px); }
+        .badge-night .icon { filter: drop-shadow(0 0 0px #fde047); transition: filter 0.3s; }
+        .badge-night:hover .icon { filter: drop-shadow(0 0 10px #fde047); }
+
+        /* 7. Bug Hunter (버그 사냥꾼) */
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+        .badge-bug .badge-icon-box {
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(159, 18, 57, 0.1));
+            border: 1px solid rgba(225, 29, 72, 0.5);
+        }
+        .badge-bug:hover .badge-icon-box {
+            background: rgba(225, 29, 72, 0.3);
+            box-shadow: -4px 0 0px rgba(0, 255, 255, 0.5), 4px 0 0px rgba(255, 0, 255, 0.5); /* RGB Split */
+            animation: glitch 0.3s linear infinite;
+        }
+
+        /* 8. Doc God (문서화의 신) */
+        @keyframes docBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        .badge-doc .badge-icon-box {
+            background: rgba(20, 184, 166, 0.1);
+            border: 1px solid rgba(20, 184, 166, 0.4);
+            /* Parchment texture simulation via subtle repeating gradient */
+            background-image: repeating-linear-gradient(45deg, rgba(20, 184, 166, 0.05) 0, rgba(20, 184, 166, 0.05) 2px, transparent 2px, transparent 4px);
+        }
+        .badge-doc:hover .badge-icon-box {
+            box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
+            border-color: #14b8a6;
+        }
+        .badge-doc:hover .icon {
+            animation: docBounce 0.6s ease-in-out infinite;
+        }
+
+        /* 9. OSS Contributor (오픈소스 기여자) */
+        .badge-oss .badge-icon-box {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.5);
+            /* Wireframe grid */
+            background-image: 
+                linear-gradient(rgba(6,182,212,0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6,182,212,0.2) 1px, transparent 1px);
+            background-size: 10px 10px;
+            background-position: center;
+        }
+        .badge-oss:hover .badge-icon-box {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
+            background-size: 15px 15px; /* Grid expand illusion */
+            transition: all 0.5s ease;
+        }
+
+        /* 10. Ultimate Master (마스터 오브 DevXP) */
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes ultimatePulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+            50% { transform: scale(1.1); box-shadow: 0 0 50px rgba(236, 72, 153, 0.6), 0 0 80px rgba(99, 102, 241, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        }
+        .badge-ultimate {
+            /* Huge border on the card itself for extreme emphasis on hover */
+            position: relative;
+        }
+        .badge-ultimate::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            background-size: 400%; border-radius: 22px; z-index: -1;
+            opacity: 0; transition: opacity 0.5s;
+        }
+        .badge-ultimate:hover::before {
+            opacity: 1; animation: rainbow 3s linear infinite;
+        }
+        
+        .badge-ultimate .badge-icon-box {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        .badge-ultimate:hover .badge-icon-box {
+            animation: ultimatePulse 2s infinite ease-in-out;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(99, 102, 241, 0.3));
+            border-color: #fff;
+        }
+        .badge-ultimate:hover .icon {
+            filter: drop-shadow(0 0 10px #fff);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <div class="header">
+        <h1>Behavioral Badges Arsenal</h1>
+        <p>10 unique, interactive glassmorphism designs based on developer actions.</p>
+    </div>
+
+    <div class="badge-grid">
+        <!-- 1. Genesis -->
+        <div class="glass-card badge-genesis">
+            <div class="badge-icon-box"><span class="icon">🚀</span></div>
+            <h3 class="badge-title">첫 번째 발자국</h3>
+            <p class="badge-desc">리포지토리 연동 후 최초 1회 패치 성공</p>
+        </div>
+
+        <!-- 2. Streak Master -->
+        <div class="glass-card badge-streak">
+            <div class="badge-icon-box"><span class="icon">🌿</span></div>
+            <h3 class="badge-title">잔디 관리자</h3>
+            <p class="badge-desc">10일 연속 지정된 브랜치에 코드 푸시</p>
+        </div>
+
+        <!-- 3. Clean Coder -->
+        <div class="glass-card badge-clean">
+            <div class="badge-icon-box"><span class="icon">✨</span></div>
+            <h3 class="badge-title">클린 코드 수호자</h3>
+            <p class="badge-desc">AI 리포트에서 코드 퀄리티 S등급 달성</p>
+        </div>
+
+        <!-- 4. Security Sheriff -->
+        <div class="glass-card badge-security">
+            <div class="badge-icon-box"><span class="icon">🛡️</span></div>
+            <h3 class="badge-title">보안관</h3>
+            <p class="badge-desc">AI 제안 취약점을 24시간 내에 즉시 패치</p>
+        </div>
+
+        <!-- 5. Refactoring Ninja -->
+        <div class="glass-card badge-refactor">
+            <div class="badge-icon-box"><span class="icon">♻️</span></div>
+            <h3 class="badge-title">리팩토링 장인</h3>
+            <p class="badge-desc">기능 추가 없이 500줄 이상 단독 리팩토링</p>
+        </div>
+
+        <!-- 6. Night Owl -->
+        <div class="glass-card badge-night">
+            <div class="badge-icon-box"><span class="icon">🦉</span></div>
+            <h3 class="badge-title">부엉이 개발자</h3>
+            <p class="badge-desc">새벽 00시~04시 심야 푸시 10회 누적</p>
+        </div>
+
+        <!-- 7. Bug Hunter -->
+        <div class="glass-card badge-bug">
+            <div class="badge-icon-box"><span class="icon">🐛</span></div>
+            <h3 class="badge-title">버그 사냥꾼</h3>
+            <p class="badge-desc">코드 내 크리티컬 에러 픽스 코딩 5회 수정</p>
+        </div>
+
+        <!-- 8. Doc God -->
+        <div class="glass-card badge-doc">
+            <div class="badge-icon-box"><span class="icon">📝</span></div>
+            <h3 class="badge-title">문서화의 신</h3>
+            <p class="badge-desc">주석 보강 및 README.md 대대적 업데이트</p>
+        </div>
+
+        <!-- 9. OSS Contributor -->
+        <div class="glass-card badge-oss">
+            <div class="badge-icon-box"><span class="icon">🌍</span></div>
+            <h3 class="badge-title">오픈소스 기여자</h3>
+            <p class="badge-desc">타인 저장소에 PR (Pull Request) 승인</p>
+        </div>
+
+        <!-- 10. Ultimate Master -->
+        <div class="glass-card badge-ultimate">
+            <div class="badge-icon-box"><span class="icon">👑</span></div>
+            <h3 class="badge-title">마스터 오브 DevXP</h3>
+            <p class="badge-desc">행동 기반 프리미엄 9종 배지 ALL 획득</p>
+        </div>
+    </div>
+
+</body>
+</html>

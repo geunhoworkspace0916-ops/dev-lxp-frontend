@@ -1,0 +1,123 @@
+.pageInner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 100%;
+}
+
+.panel {
+    background: var(--glass-surface-card);
+    border: var(--glass-border-strong);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--glass-shadow);
+}
+
+.list {
+    display: grid;
+    gap: 14px;
+}
+
+.card {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: var(--glass-surface-base);
+    border: 1px solid var(--alpha-white-08);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-1px);
+    border-color: var(--alpha-white-15);
+}
+
+.cardUnread {
+    border-left: 4px solid var(--accent-color);
+}
+
+.cardMeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.typeBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    color: var(--accent-color);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.dateText {
+    color: var(--text-tertiary);
+    font-size: 0.82rem;
+}
+
+.message {
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.linkMeta {
+    margin: 10px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.loadMoreRow {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.stateMessage {
+    margin: 0;
+    padding: 40px 0;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.primaryBtn,
+.secondaryBtn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.primaryBtn {
+    background: var(--accent-gradient);
+    color: #fff;
+}
+
+.secondaryBtn {
+    background: var(--glass-surface-card);
+    color: var(--text-primary);
+    border: 1px solid var(--alpha-white-10);
+}
+
+.secondaryBtn:disabled,
+.primaryBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 720px) {
+    .panel {
+        padding: 16px;
+    }
+}

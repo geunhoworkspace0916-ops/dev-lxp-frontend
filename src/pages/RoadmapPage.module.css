@@ -1,0 +1,477 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 0 4px 40px;
+}
+
+/* ─── Overall Progress ─── */
+.overallSection {
+    background: var(--glass-surface-sidebar);
+    border: 1px solid var(--alpha-white-08);
+    border-radius: 16px;
+    padding: 20px 24px;
+    backdrop-filter: blur(20px);
+}
+
+.overallHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.overallLabel {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.overallPercent {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.overallTrack {
+    height: 8px;
+    background: var(--alpha-white-06);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.overallFill {
+    height: 100%;
+    background: var(--accent-gradient);
+    border-radius: 99px;
+    transition: width 0.6s ease;
+}
+
+.overallDesc {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+}
+
+/* ─── Phase List ─── */
+.phaseList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ─── Phase Card ─── */
+.phaseCard {
+    background: var(--glass-surface-sidebar);
+    border: 1px solid var(--alpha-white-07);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    transition: border-color 0.3s ease;
+}
+
+.phaseCard.in_progress {
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: 0 0 24px rgba(99, 102, 241, 0.1);
+}
+
+.phaseCard.completed {
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+.phaseHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 24px 16px;
+    cursor: pointer;
+    user-select: none;
+    gap: 16px;
+}
+
+.phaseHeaderLeft {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1;
+}
+
+.phaseOrder {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 6px;
+    padding: 3px 8px;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+}
+
+.phaseName {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.phaseObjective {
+    font-size: 0.82rem;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.phaseHeaderRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.phaseStatusBadge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+}
+
+.phaseStatusBadge.in_progress {
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.phaseStatusBadge.completed {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.phaseStatusBadge.not_started {
+    background: var(--alpha-white-04);
+    color: var(--text-tertiary);
+    border: 1px solid var(--alpha-white-08);
+}
+
+:global(body.light-theme) .phaseStatusBadge.completed {
+    color: #059669;
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+:global(body.light-theme) .phaseStatusBadge.in_progress {
+    color: #4f46e5;
+    background: rgba(79, 70, 229, 0.15);
+    border-color: rgba(79, 70, 229, 0.3);
+}
+
+:global(body.light-theme) .phaseStatusBadge.not_started {
+    color: var(--text-secondary);
+}
+
+.chevron {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.chevronOpen {
+    transform: rotate(180deg);
+}
+
+/* ─── Phase Progress Bar (under header) ─── */
+.phaseProgressBar {
+    height: 3px;
+    background: var(--alpha-white-05);
+    margin: 0 24px;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.phaseProgressFill {
+    height: 100%;
+    background: var(--accent-gradient);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+}
+
+/* ─── Accordion Body ─── */
+.phaseBody {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phaseBodyOpen {
+    max-height: 1000px;
+}
+
+/* ─── Phase Meta ─── */
+.phaseMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 24px;
+    background: var(--alpha-white-02);
+    border-top: 1px solid var(--alpha-white-05);
+    border-bottom: 1px solid var(--alpha-white-05);
+}
+
+.metaItem {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.metaLabel {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    min-width: 80px;
+}
+
+.metaValue {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.scopeTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.scopeTag {
+    font-size: 0.75rem;
+    background: rgba(99, 102, 241, 0.1);
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+
+/* ─── Milestone List ─── */
+.milestoneList {
+    padding: 16px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.milestoneListHeader {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    margin-bottom: 8px;
+}
+
+.milestoneRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--alpha-white-03);
+    border: 1px solid var(--alpha-white-05);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    gap: 12px;
+}
+
+.milestoneRow:hover {
+    background: var(--alpha-white-07);
+    border-color: rgba(99, 102, 241, 0.2);
+    transform: translateX(2px);
+}
+
+.msLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.msDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.msDot.ACHIEVED { background: #10b981; }
+.msDot.IN_PROGRESS {
+    background: #6366f1;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.6);
+    animation: pulse 2s infinite;
+}
+.msDot.NOT_STARTED { background: var(--alpha-white-15); }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+.msName {
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.msBadge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.msBadge.ACHIEVED {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.msBadge.IN_PROGRESS {
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.msBadge.NOT_STARTED {
+    background: var(--alpha-white-04);
+    color: var(--text-tertiary);
+    border: 1px solid var(--alpha-white-08);
+}
+
+:global(body.light-theme) .msBadge.ACHIEVED {
+    color: #059669;
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+:global(body.light-theme) .msBadge.IN_PROGRESS {
+    color: #4f46e5;
+    background: rgba(79, 70, 229, 0.15);
+    border-color: rgba(79, 70, 229, 0.3);
+}
+
+:global(body.light-theme) .msBadge.NOT_STARTED {
+    color: var(--text-secondary);
+}
+
+/* ─── Milestone Modal ─── */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal {
+    background: var(--glass-surface-sidebar);
+    border: 1px solid var(--alpha-white-15);
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 520px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modalClose {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+}
+.modalClose:hover { color: var(--text-primary); }
+
+.modalHeader {
+    margin-bottom: 20px;
+}
+
+.modalTitle {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-top: 12px;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.modalBody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modalField {
+    background: var(--alpha-white-06);
+    border: 1px solid var(--alpha-white-08);
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+
+.modalField > label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+}
+
+.modalField > p {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin: 0;
+    word-break: keep-all;
+}
+
+.evidenceList {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.evidenceList li {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+    word-break: keep-all;
+}

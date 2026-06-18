@@ -1,0 +1,218 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 100;
+}
+
+.headerTitle h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.headerTitle p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.headerControls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 101;
+}
+
+.headerThemeToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.socialBtn {
+    position: relative;
+    background: var(--glass-surface-card);
+    border: var(--glass-border);
+    color: var(--text-primary);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%; /* Circle shape like ThemeToggle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.socialBtn:hover {
+    background: var(--glass-surface-nav-active);
+    transform: scale(1.1); /* Match ThemeToggle scale */
+    border-color: var(--accent-light);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.socialBtn:active {
+    transform: scale(0.95);
+}
+
+.socialIcon {
+    font-size: 1.25rem;
+}
+
+.notifBadge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-body);
+    animation: bounce 0.5s ease infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-2px); }
+}
+
+/* ── 알림 벨 ── */
+.bellWrapper {
+    position: relative;
+}
+
+.bellBtn {
+    position: relative;
+    background: var(--glass-surface-card);
+    border: var(--glass-border);
+    color: var(--text-primary);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bellBtn:hover {
+    background: var(--glass-surface-nav-active);
+    transform: scale(1.1);
+    border-color: var(--accent-light);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.bellBtn:active {
+    transform: scale(0.95);
+}
+
+/* ── 알림 드롭다운 ── */
+.notifDropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 320px;
+    max-height: 420px;
+    background: var(--glass-surface-card, #1e1e3a);
+    border: var(--glass-border, 1px solid var(--alpha-white-10));
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 200;
+    animation: dropdownFade 0.15s ease;
+}
+
+@keyframes dropdownFade {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.notifDropdownHeader {
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary, #a0a0c0);
+    border-bottom: 1px solid var(--alpha-white-07);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.notifList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.notifItem {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--alpha-white-05);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.notifItem:last-child {
+    border-bottom: none;
+}
+
+.notifItem:hover {
+    background: var(--alpha-white-04);
+}
+
+.notifUnread {
+    border-left: 3px solid var(--accent-light, #a855f7);
+    padding-left: 13px;
+}
+
+.notifMessage {
+    margin: 0 0 4px;
+    font-size: 0.875rem;
+    color: var(--text-primary, #fff);
+    line-height: 1.4;
+}
+
+.notifTime {
+    font-size: 0.75rem;
+    color: var(--text-secondary, #a0a0c0);
+}
+
+.notifEmpty {
+    padding: 32px 16px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--text-secondary, #a0a0c0);
+}
+
+.notifFooterBtn {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-top: 1px solid var(--alpha-white-07);
+    background: transparent;
+    color: var(--accent-color);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.notifFooterBtn:hover {
+    background: var(--alpha-white-04);
+}

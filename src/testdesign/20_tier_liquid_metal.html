@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20. Liquid Metal Tension</title>
+    <style>
+        :root {
+            --bg: #111111;
+        }
+        body { background: var(--bg); background-image: radial-gradient(circle at 50% 100%, #222 0%, #000 100%); color: #fff; font-family: -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 60px; margin: 0; min-height: 100vh;}
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 70px; max-width: 900px; }
+        .card { display: flex; flex-direction: column; align-items: center; }
+        .title { font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 35px; color: #888; font-weight: 500;}
+        
+        .avatar-box {
+            position: relative; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center;
+        }
+        .avatar {
+            width: 86px; height: 86px; border-radius: 50%; background: url('https://avatars.githubusercontent.com/u/9919?v=4') center/cover;
+            position: relative; z-index: 10;
+        }
+
+        /* 3D Liquid Metal Bevel */
+        .metal-ring {
+            position: absolute; top:0; left:0; right:0; bottom:0; border-radius: 50%; z-index: 5;
+            animation: liquid-light 6s ease-in-out infinite alternate;
+        }
+
+        /* Inner depth to make avatar sit inside */
+        .avatar-box::after {
+            content: ''; position: absolute; width: 86px; height: 86px; border-radius: 50%;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.8); z-index: 15; pointer-events: none;
+        }
+
+        /* Iron (Matte Gunmetal) */
+        .c1 .metal-ring {
+            background: #2a2a2a;
+            box-shadow: 
+                inset 5px 5px 15px #444, 
+                inset -5px -5px 15px #111,
+                0 10px 20px rgba(0,0,0,0.5);
+        }
+        /* Bronze (Polished Copper) */
+        .c2 .metal-ring {
+            background: linear-gradient(135deg, #b45309, #78350f);
+            box-shadow: 
+                inset 8px 8px 20px #f59e0b, 
+                inset -8px -8px 20px #451a03,
+                0 15px 25px rgba(120, 53, 15, 0.6);
+        }
+        /* Silver (Liquid Chrome) */
+        .c3 .metal-ring {
+            background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+            box-shadow: 
+                inset 10px 10px 25px #ffffff, 
+                inset -10px -10px 25px #475569,
+                0 15px 30px rgba(148, 163, 184, 0.4);
+        }
+        /* Gold (Molten Gold) */
+        .c4 .metal-ring {
+            background: linear-gradient(135deg, #facc15, #ca8a04);
+            box-shadow: 
+                inset 12px 12px 30px #fef08a, 
+                inset -12px -12px 30px #854d0e,
+                0 20px 40px rgba(202, 138, 4, 0.6);
+        }
+        /* Platinum (Shattered Holo-Metal) */
+        .c5 .metal-ring {
+            background: linear-gradient(135deg, #34d399, #0ea5e9);
+            box-shadow: 
+                inset 15px 15px 35px #a7f3d0, 
+                inset -15px -15px 35px #0284c7,
+                0 20px 50px rgba(14, 165, 233, 0.5);
+        }
+        /* Grandmaster (Liquid Magma/Dark Matter) */
+        .c6 .metal-ring {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6, #000);
+            background-size: 200% 200%;
+            box-shadow: 
+                inset 20px 20px 40px #fbcfe8, 
+                inset -20px -20px 40px #4c1d95,
+                0 0 50px rgba(236, 72, 153, 0.6);
+            animation: liquid-light 4s ease-in-out infinite alternate, magma-flow 3s linear infinite;
+        }
+
+        @keyframes liquid-light {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(15deg); } /* Shifts the specular highlight slightly */
+        }
+        @keyframes magma-flow {
+            100% { background-position: 200% 200%; }
+        }
+
+    </style>
+</head>
+<body>
+    <h2 style="font-weight:400; letter-spacing:3px; margin-bottom: 60px; color: #fff;">20. LIQUID METAL TENSION</h2>
+    <div class="grid">
+        <div class="card c1"><div class="avatar-box"><div class="metal-ring"></div><div class="avatar"></div></div><div class="title">Iron</div></div>
+        <div class="card c2"><div class="avatar-box"><div class="metal-ring"></div><div class="avatar"></div></div><div class="title">Bronze</div></div>
+        <div class="card c3"><div class="avatar-box"><div class="metal-ring"></div><div class="avatar"></div></div><div class="title">Silver</div></div>
+        <div class="card c4"><div class="avatar-box"><div class="metal-ring"></div><div class="avatar"></div></div><div class="title">Gold</div></div>
+        <div class="card c5"><div class="avatar-box"><div class="metal-ring"></div><div class="avatar"></div></div><div class="title">Platinum</div></div>
+        <div class="card c6"><div class="avatar-box"><div class="metal-ring"></div><div class="avatar"></div></div><div class="title">Grandmaster</div></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17. Refracting Prism (Apple Glass)</title>
+    <style>
+        :root {
+            --bg: #0f1014;
+            --t1: #a1a1aa; /* Iron */ --t2: #d97706; /* Bronze */ --t3: #94a3b8; /* Silver */
+            --t4: #eab308; /* Gold */ --t5: #10b981; /* Plat */   --t6: #8b5cf6; /* GM */
+        }
+        body { background: var(--bg); background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.03) 0%, transparent 20%); color: #fff; font-family: -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 60px; margin: 0; min-height: 100vh;}
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; max-width: 900px; }
+        .card { padding: 40px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; }
+        .title { font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 20px; font-weight: 600; color: #a1a1aa;}
+        
+        .avatar-box {
+            position: relative; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center;
+        }
+        .avatar {
+            width: 80px; height: 80px; border-radius: 50%; background: url('https://avatars.githubusercontent.com/u/9919?v=4') center/cover;
+            position: relative; z-index: 10;
+        }
+        
+        /* Prism Border System */
+        .prism-glass {
+            position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 5;
+            box-shadow: 
+                inset 0 2px 4px rgba(255, 255, 255, 0.1),
+                inset 0 -2px 10px rgba(0, 0, 0, 0.5),
+                0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Color Injector */
+        .color-aura {
+            position: absolute; width: 100%; height: 100%; border-radius: 50%; z-index: 6;
+            mix-blend-mode: overlay; opacity: 0.7;
+            mask-image: radial-gradient(transparent 50%, black 70%);
+            -webkit-mask-image: radial-gradient(transparent 50%, black 70%);
+            animation: slowSpin 8s linear infinite;
+        }
+
+        .c1 .color-aura { background: conic-gradient(from 0deg, transparent, var(--t1), transparent 40%); }
+        .c2 .color-aura { background: conic-gradient(from 0deg, transparent, var(--t2), transparent 40%); }
+        .c3 .color-aura { background: conic-gradient(from 0deg, transparent, var(--t3), transparent 40%); }
+        .c4 .color-aura { background: conic-gradient(from 0deg, transparent, var(--t4), transparent 40%); }
+        .c5 .color-aura { background: conic-gradient(from 0deg, transparent, var(--t5), transparent 40%); }
+        .c6 .color-aura { background: conic-gradient(from 0deg, transparent, var(--t6), #ec4899, transparent 60%); }
+
+        @keyframes slowSpin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <h2 style="font-weight:400; letter-spacing:3px; margin-bottom: 60px;">17. REFRACTING PRISM</h2>
+    <div class="grid">
+        <div class="card c1"><div class="avatar-box"><div class="prism-glass"></div><div class="color-aura"></div><div class="avatar"></div></div><div class="title">Iron</div></div>
+        <div class="card c2"><div class="avatar-box"><div class="prism-glass"></div><div class="color-aura"></div><div class="avatar"></div></div><div class="title">Bronze</div></div>
+        <div class="card c3"><div class="avatar-box"><div class="prism-glass"></div><div class="color-aura"></div><div class="avatar"></div></div><div class="title">Silver</div></div>
+        <div class="card c4"><div class="avatar-box"><div class="prism-glass"></div><div class="color-aura"></div><div class="avatar"></div></div><div class="title">Gold</div></div>
+        <div class="card c5"><div class="avatar-box"><div class="prism-glass"></div><div class="color-aura"></div><div class="avatar"></div></div><div class="title">Platinum</div></div>
+        <div class="card c6"><div class="avatar-box"><div class="prism-glass"></div><div class="color-aura"></div><div class="avatar"></div></div><div class="title">Grandmaster</div></div>
+    </div>
+</body>
+</html>

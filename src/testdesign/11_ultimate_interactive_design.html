@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevXP Login - Ultimate Interactive Design</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Base Colors */
+            --bg-body: #050505;
+            --bg-ambient: #09090b;
+
+            /* Text Colors */
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.65);
+            --text-tertiary: rgba(255, 255, 255, 0.4);
+
+            /* Theme Colors Start - Violet */
+            --accent-color: #a855f7; 
+            --svg-fill: #ffffff;
+            
+            /* Pointer coordinates mapped via JS for Spotlight */
+            --mouseX: 50%;
+            --mouseY: 50%;
+        }
+
+        /* 
+           Smooth Animated Gradient Keyframes 
+        */
+        @keyframes morphAccentBg {
+            0% { background-color: #a855f7; border-color: #a855f7; }
+            33% { background-color: #06b6d4; border-color: #06b6d4; }
+            66% { background-color: #f43f5e; border-color: #f43f5e; }
+            100% { background-color: #a855f7; border-color: #a855f7; }
+        }
+
+        @keyframes morphHoverBtn {
+            0% { border-color: #a855f7; background-color: rgba(168, 85, 247, 0.15); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.25); }
+            33% { border-color: #06b6d4; background-color: rgba(6, 182, 212, 0.15); box-shadow: 0 8px 25px rgba(6, 182, 212, 0.25); }
+            66% { border-color: #f43f5e; background-color: rgba(244, 63, 94, 0.15); box-shadow: 0 8px 25px rgba(244, 63, 94, 0.25); }
+            100% { border-color: #a855f7; background-color: rgba(168, 85, 247, 0.15); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.25); }
+        }
+
+        @keyframes morphFocusInput {
+            0% { border-color: #a855f7; box-shadow: 0 0 0 1px #a855f7, 0 4px 12px rgba(168, 85, 247, 0.15); }
+            33% { border-color: #06b6d4; box-shadow: 0 0 0 1px #06b6d4, 0 4px 12px rgba(6, 182, 212, 0.15); }
+            66% { border-color: #f43f5e; box-shadow: 0 0 0 1px #f43f5e, 0 4px 12px rgba(244, 63, 94, 0.15); }
+            100% { border-color: #a855f7; box-shadow: 0 0 0 1px #a855f7, 0 4px 12px rgba(168, 85, 247, 0.15); }
+        }
+
+        /* Ambient Orbs */
+        @keyframes morphOrb1 {
+            0%   { background: radial-gradient(circle, rgba(168, 85, 247, 0.6) 0%, rgba(168, 85, 247, 0) 70%); }
+            33%  { background: radial-gradient(circle, rgba(6, 182, 212, 0.6) 0%, rgba(6, 182, 212, 0) 70%); }
+            66%  { background: radial-gradient(circle, rgba(244, 63, 94, 0.6) 0%, rgba(244, 63, 94, 0) 70%); }
+            100% { background: radial-gradient(circle, rgba(168, 85, 247, 0.6) 0%, rgba(168, 85, 247, 0) 70%); }
+        }
+
+        @keyframes morphOrb2 {
+            0%   { background: radial-gradient(circle, rgba(6, 182, 212, 0.5) 0%, rgba(6, 182, 212, 0) 70%); }
+            33%  { background: radial-gradient(circle, rgba(244, 63, 94, 0.5) 0%, rgba(244, 63, 94, 0) 70%); }
+            66%  { background: radial-gradient(circle, rgba(168, 85, 247, 0.5) 0%, rgba(168, 85, 247, 0) 70%); }
+            100% { background: radial-gradient(circle, rgba(6, 182, 212, 0.5) 0%, rgba(6, 182, 212, 0) 70%); }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Pretendard Variable', sans-serif; }
+
+        body {
+            background-color: var(--bg-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            overflow: hidden;
+            position: relative;
+            /* Spotlight effect on the entire background connected to mouse */
+            background-image: radial-gradient(circle at var(--mouseX) var(--mouseY), rgba(255,255,255,0.03) 0%, transparent 40%);
+        }
+
+        /* Background Effects - Parallax Wrapper */
+        .parallax-layer {
+            position: absolute;
+            top: -5%; left: -5%;
+            width: 110%; height: 110%;
+            overflow: hidden;
+            z-index: 0;
+            transition: transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth parallax follow */
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.85;
+            mix-blend-mode: screen; 
+            animation: float 25s infinite ease-in-out alternate;
+            will-change: transform; /* Performance hint for SVG/CSS animations */
+        }
+
+        .orb-1 {
+            width: 900px; height: 900px;
+            top: -100px; left: -100px;
+            animation: float 25s infinite ease-in-out alternate, morphOrb1 30s linear infinite;
+        }
+
+        .orb-2 {
+            width: 700px; height: 700px;
+            bottom: -50px; right: -50px;
+            animation: float 28s infinite ease-in-out alternate-reverse, morphOrb2 30s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(60px, -40px) scale(1.1) rotate(5deg); }
+            100% { transform: translate(-30px, 30px) scale(0.9) rotate(-5deg); }
+        }
+
+        /* 
+           Refinement 1: True Frosted Glass Texture
+           Standard CSS blur looks "plastic". Real frosted glass has structural noise/grain inside the glass itself.
+        */
+        .glass-texture {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            mix-blend-mode: overlay;
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 
+           Refinement 2: Dynamic Ambient Shadow 
+           The drop shadow of the card is tinted by the colors behind it, rather than just black.
+        */
+        .glass-wrapper {
+            position: relative;
+            margin: 40px;
+            z-index: 10;
+            border-radius: 32px;
+            /* A glowing colored drop shadow that blends into ambient darkness */
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8), 0 0 40px rgba(168, 85, 247, 0.1); /* Static tint backup */
+            animation: ambientShadow 30s linear infinite;
+        }
+
+        @keyframes ambientShadow {
+            0% { box-shadow: 0 40px 100px -20px rgba(0,0,0,0.8), 0 0 50px rgba(168, 85, 247, 0.15); }
+            33% { box-shadow: 0 40px 100px -20px rgba(0,0,0,0.8), 0 0 50px rgba(6, 182, 212, 0.15); }
+            66% { box-shadow: 0 40px 100px -20px rgba(0,0,0,0.8), 0 0 50px rgba(244, 63, 94, 0.15); }
+            100% { box-shadow: 0 40px 100px -20px rgba(0,0,0,0.8), 0 0 50px rgba(168, 85, 247, 0.15); }
+        }
+
+        .glass-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 700px;
+            background: rgba(12, 14, 20, 0.4); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top-color: rgba(255, 255, 255, 0.25); /* Glossy top edge */
+            border-radius: 32px;
+            backdrop-filter: blur(40px) saturate(120%); /* Saturate makes colors Pop behind the glass */
+            -webkit-backdrop-filter: blur(40px) saturate(120%);
+            overflow: hidden;
+            position: relative; 
+            /* Subtle inner glow to define volume */
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), inset 0 20px 40px -20px rgba(255,255,255,0.05);
+        }
+
+        /* Moving spotlight specifically INSIDE the glass container reflecting off the 'surface' */
+        .glass-glare {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle 800px at var(--mouseX) var(--mouseY), rgba(255,255,255,0.06), transparent 40%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            flex: 1.2;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            width: 36px; height: 36px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            /* Reflection effect on logo */
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.4), 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shine sweeping across the logo */
+        .brand-icon::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            animation: shineIcon 6s infinite;
+        }
+
+        @keyframes shineIcon {
+            0%, 80% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .brand-icon svg { width: 20px; height: 20px; fill: var(--svg-fill); }
+
+        .brand-name {
+            font-size: 1.35rem; font-weight: 800; letter-spacing: 0.03em;
+            background: linear-gradient(to right, #fff, #a1a1aa);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 40%, #94a3b8 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2); 
+        }
+
+        .hero-section p { font-size: 1.15rem; color: var(--text-secondary); max-width: 440px; margin-bottom: 32px;}
+
+        /* Refinement 3: 3D Tilting Cards for Features */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-width: 460px;
+        }
+
+        .feature-card {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Reveal border glow on hover via radial gradient mouse tracking */
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(400px circle at var(--cardMouseX) var(--cardMouseY), rgba(255,255,255,0.06), transparent 40%);
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-card:hover::before { opacity: 1; }
+
+        .f-icon { font-size: 1.5rem; z-index: 1;}
+        .f-text { font-size: 0.95rem; font-weight: 500; color: var(--text-secondary); z-index: 1;}
+
+        /* Auth Section */
+        .auth-section {
+            flex: 1;
+            padding: 0 60px; /* Centered vertically via flex on parent instead */
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.01) 100%); 
+            display: flex; align-items: center; justify-content: center;
+            border-left: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            z-index: 3;
+        }
+
+        .login-card {
+            width: 100%; max-width: 380px;
+            /* Remove harsh inner box, float inputs directly on main glass for cleaner modern look */
+        }
+
+        .login-card h2 {
+            font-size: 2rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; color: var(--text-primary);
+        }
+
+        .login-card p {
+            font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 40px;
+        }
+
+        /* 
+           Refinement 4: Neumorphic / Glassmorphic Hybrid Inputs 
+           Looks etched into the glass rather than placed on top
+        */
+        .input-group { position: relative; margin-bottom: 24px; }
+
+        .input-group label {
+            position: absolute;
+            left: 20px; top: 18px;
+            font-size: 1rem; font-weight: 500; color: var(--text-tertiary);
+            transition: all 0.3s ease; pointer-events: none; z-index: 2;
+        }
+
+        .input-wrapper { position: relative; }
+        
+        .input-wrapper input {
+            width: 100%; padding: 24px 20px 8px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            /* Soft etched inner shadow */
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.05), 0 1px 0 rgba(255,255,255,0.05); 
+            border: none; /* Replaced by box-shadow for smoother render */
+            border-radius: 12px;
+            color: var(--text-primary); font-size: 1rem; outline: none; transition: all 0.3s ease;
+        }
+
+        .input-wrapper input:focus + label,
+        .input-wrapper input:not(:placeholder-shown) + label {
+            transform: translateY(-12px); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase;
+        }
+
+        .input-wrapper input::placeholder { color: transparent; }
+
+        /* Outer glow on focus */
+        .input-wrapper input:focus {
+            background: rgba(0, 0, 0, 0.1);
+            animation: morphFocusInput 30s linear infinite;
+        }
+
+        .options-group { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 0.875rem; }
+
+        .checkbox-wrapper { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text-secondary); font-weight: 500; }
+        .checkbox-wrapper input[type="checkbox"] {
+            appearance: none; width: 22px; height: 22px; border-radius: 6px;
+            background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.2);
+            position: relative; cursor: pointer; transition: all 0.2s;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .animated-checkbox:checked {
+            animation: morphAccentBg 30s linear infinite !important; border-color: transparent !important;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Pop out when checked */
+        }
+        .checkbox-wrapper input[type="checkbox"]:checked::after {
+            content: ''; position: absolute; top: 4px; left: 8px; width: 5px; height: 10px;
+            border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 1;
+        }
+
+        .forgot-password { color: var(--text-tertiary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .forgot-password:hover { color: #ffffff; }
+
+        /* Magnet Button Effect (handled via JS for tracking, CSS for styling) */
+        .login-btn {
+            width: 100%; height: 56px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: var(--text-primary); font-size: 1.05rem; font-weight: 700; cursor: pointer;
+            position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s, box-shadow 0.3s, transform 0.1s; /* fast transform for magnetic effect */
+            /* Text shadow for legibility over glow */
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            /* Tracking glow behind text inside button */
+            --btnX: 50%; --btnY: 50%;
+        }
+
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(100px circle at var(--btnX) var(--btnY), rgba(255,255,255,0.15), transparent 60%);
+            opacity: 0; transition: opacity 0.3s; z-index: 1; pointer-events: none;
+        }
+
+        .login-btn:hover:not(.loading) {
+            animation: morphHoverBtn 30s linear infinite;  border-color: transparent;
+        }
+        
+        .login-btn:hover::after { opacity: 1; }
+        .login-btn span { z-index: 2; position: relative; }
+
+        /* Loading state */
+        .login-btn .btn-text { transition: opacity 0.2s, transform 0.2s; }
+        .login-btn .spinner {
+            position: absolute; width: 24px; height: 24px; border: 3px solid rgba(255,255,255,0.2); border-top-color: #ffffff; border-radius: 50%;
+            opacity: 0; transform: scale(0.5); transition: opacity 0.3s, transform 0.3s; z-index: 3;
+        }
+        .login-btn.loading { background: rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.05); }
+        .login-btn.loading .btn-text { opacity: 0; transform: translateY(10px); }
+        .login-btn.loading .spinner { opacity: 1; transform: scale(1); animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .signup-prompt { text-align: center; margin-top: 32px; font-size: 0.9rem; color: var(--text-tertiary); }
+        .signup-prompt a { color: var(--text-primary); font-weight: 600; text-decoration: none; margin-left: 6px; position: relative; }
+        .signup-prompt a::after {
+            content: ''; position: absolute; width: 100%; height: 1px; bottom: -2px; left: 0; background-color: var(--text-primary);
+            transform: scaleX(0); transform-origin: bottom right; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .signup-prompt a:hover::after { transform: scaleX(1); transform-origin: bottom left; }
+    </style>
+</head>
+<body>
+    <!-- Background reacting to mouse parallax -->
+    <div class="parallax-layer" id="parallaxLayer">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="glass-wrapper">
+        <div class="glass-container">
+            <!-- Authentic glass noise and light glare -->
+            <div class="glass-texture"></div>
+            <div class="glass-glare"></div>
+
+            <section class="hero-section">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" />
+                        </svg>
+                    </div>
+                    <div class="brand-name">DevXP</div>
+                </div>
+
+                <h1>나만의 개발 여정,<br />초정밀 인터랙션.</h1>
+                <p>마우스를 움직여보세요. 앱 전체가 빛과 각도에 섬세하게 반응하며 유저의 움직임에 호흡합니다.</p>
+
+                <div class="feature-grid">
+                     <!-- Interactive Feature Cards -->
+                    <div class="feature-card inter-card">
+                        <span class="f-icon">🎯</span>
+                        <span class="f-text">마우스 트래킹 스포트라이트 조명</span>
+                    </div>
+                    <div class="feature-card inter-card">
+                        <span class="f-icon">🎥</span>
+                        <span class="f-text">입체적인 배경 패럴랙스 (Parallax)</span>
+                    </div>
+                    <div class="feature-card inter-card">
+                        <span class="f-icon">🧊</span>
+                        <span class="f-text">리얼 노이즈 프로스트 글래스 텍스처</span>
+                    </div>
+                    <div class="feature-card inter-card">
+                        <span class="f-icon">🧲</span>
+                        <span class="f-text">자력처럼 따라오는 마그네틱 버튼</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="auth-section">
+                <div class="login-card">
+                    <h2>연결 승인</h2>
+                    <p>시스템에 로그인하여 대시보드에 접근합니다.</p>
+
+                    <form id="loginForm" onsubmit="handleLogin(event);">
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <input type="email" id="email" placeholder=" " required>
+                                <label for="email">E-mail Address</label>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <input type="password" id="password" placeholder=" " required>
+                                <label for="password">Password</label>
+                            </div>
+                        </div>
+
+                        <div class="options-group">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" class="animated-checkbox" checked>
+                                <span>로그인 유지</span>
+                            </label>
+                            <a href="#" class="forgot-password">보안 키 초기화</a>
+                        </div>
+
+                        <!-- Magnetic Button -->
+                        <button type="submit" class="login-btn" id="magneticBtn">
+                            <span class="btn-text">보안 접속</span>
+                            <div class="spinner"></div>
+                        </button>
+
+                        <div class="signup-prompt">
+                            권한이 필요하십니까? <a href="#">새 계정 생성</a>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- JavaScript for Ultimate Interactions -->
+    <script>
+        const root = document.documentElement;
+        const parallaxLayer = document.getElementById('parallaxLayer');
+        const glassWrapper = document.querySelector('.glass-wrapper');
+        const magneticBtn = document.getElementById('magneticBtn');
+        const cards = document.querySelectorAll('.inter-card');
+
+        // 1. Global Mouse Tracking for Spotlight and Parallax
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            // Global spotlight coords
+            root.style.setProperty('--mouseX', `${x}px`);
+            root.style.setProperty('--mouseY', `${y}px`);
+
+            // Parallax Calculation (moves opposite to mouse)
+            const offsetX = (0.5 - x / w) * 40; // max 20px movement
+            const offsetY = (0.5 - y / h) * 40;
+            parallaxLayer.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+            
+            // Light 3D Tilt on the whole glass container based on mouse position
+            const rotateY = (1 - (x / (w / 2))) * 2; // -2 to 2 deg
+            const rotateX = -((1 - (y / (h / 2))) * 2); 
+            glassWrapper.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        // Reset global tilt when leaving window
+        document.addEventListener('mouseleave', () => {
+            glassWrapper.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+            parallaxLayer.style.transform = `translate(0px, 0px)`;
+        });
+
+        // 2. Feature Cards Spotlight Glow
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--cardMouseX', `${x}px`);
+                card.style.setProperty('--cardMouseY', `${y}px`);
+            });
+        });
+
+        // 3. Magnetic Button Effect + Internal Light Tracking
+        magneticBtn.addEventListener('mousemove', (e) => {
+            if (magneticBtn.classList.contains('loading')) return;
+            const rect = magneticBtn.getBoundingClientRect();
+            // Internal light 
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            magneticBtn.style.setProperty('--btnX', `${x}px`);
+            magneticBtn.style.setProperty('--btnY', `${y}px`);
+
+            // Magnetic Pull (physically moves towards cursor slightly)
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const pullX = (x - centerX) / 4; // subtle movement
+            const pullY = (y - centerY) / 4;
+            magneticBtn.style.transform = `translate(${pullX}px, ${pullY}px) scale(1.02)`;
+        });
+
+        magneticBtn.addEventListener('mouseleave', () => {
+            if (magneticBtn.classList.contains('loading')) return;
+            magneticBtn.style.transform = `translate(0px, 0px) scale(1)`; // reset
+        });
+
+        // Loading Demo
+        function handleLogin(e) {
+            e.preventDefault();
+            magneticBtn.style.transform = `translate(0px, 0px) scale(1)`; // reset physical pull
+            magneticBtn.classList.add('loading');
+            setTimeout(() => {
+                magneticBtn.classList.remove('loading');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

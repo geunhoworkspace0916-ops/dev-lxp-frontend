@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18. Monochrome & Orbital Laser</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --t1: #a1a1aa; var(--t2): #f97316; --t3: #cbd5e1;
+            --t4: #facc15; --t5: #34d399; --t6: #ec4899;
+        }
+        body { background: var(--bg); color: #fff; font-family: -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 60px; margin: 0; min-height: 100vh;}
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 70px; max-width: 900px; }
+        .card { display: flex; flex-direction: column; align-items: center; }
+        .title { font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 25px; color: #666;}
+        
+        .avatar-box {
+            position: relative; width: 90px; height: 90px; border-radius: 50%;
+            background: #111; padding: 4px;
+        }
+        .avatar {
+            width: 100%; height: 100%; border-radius: 50%; background: url('https://avatars.githubusercontent.com/u/9919?v=4') center/cover;
+            filter: grayscale(100%) contrast(1.2); /* Black & white signature */
+            position: relative; z-index: 10;
+        }
+
+        /* The Laser Track */
+        .track {
+            position: absolute; top:0; left:0; right:0; bottom:0; border-radius: 50%;
+            border: 1px solid #222; z-index: 5;
+            mask-image: radial-gradient(transparent calc(100% - 2px), black calc(100% - 1.5px));
+            -webkit-mask-image: radial-gradient(transparent calc(100% - 2px), black calc(100% - 1.5px));
+        }
+
+        /* The Laser */
+        .laser-beam {
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            z-index: 6;
+            animation: orbit 2s linear infinite;
+        }
+
+        .c1 .laser-beam { background: conic-gradient(from 0deg, transparent 0%, transparent 90%, #a1a1aa 100%); }
+        .c2 .laser-beam { background: conic-gradient(from 0deg, transparent 0%, transparent 85%, #f97316 100%); box-shadow: 0 0 10px #f97316; }
+        .c3 .laser-beam { background: conic-gradient(from 0deg, transparent 0%, transparent 80%, #cbd5e1 100%); }
+        .c4 .laser-beam { background: conic-gradient(from 0deg, transparent 0%, transparent 75%, #facc15 100%); }
+        .c5 .laser-beam { background: conic-gradient(from 0deg, transparent 0%, transparent 70%, #34d399 100%); }
+        .c6 .laser-beam { background: conic-gradient(from 0deg, transparent 0%, transparent 50%, #8b5cf6 80%, #ec4899 100%); animation: orbit 1s linear infinite; }
+
+        .c6 .avatar { filter: grayscale(100%) contrast(1.3) drop-shadow(0 0 5px rgba(236, 72, 153, 0.5)); }
+
+        @keyframes orbit { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <h2 style="font-weight:400; letter-spacing:3px; margin-bottom: 60px;">18. MONOCHROME & LASER</h2>
+    <div class="grid">
+        <div class="card c1"><div class="avatar-box"><div class="track"><div class="laser-beam"></div></div><div class="avatar"></div></div><div class="title">Iron</div></div>
+        <div class="card c2"><div class="avatar-box"><div class="track"><div class="laser-beam"></div></div><div class="avatar"></div></div><div class="title">Bronze</div></div>
+        <div class="card c3"><div class="avatar-box"><div class="track"><div class="laser-beam"></div></div><div class="avatar"></div></div><div class="title">Silver</div></div>
+        <div class="card c4"><div class="avatar-box"><div class="track"><div class="laser-beam"></div></div><div class="avatar"></div></div><div class="title">Gold</div></div>
+        <div class="card c5"><div class="avatar-box"><div class="track"><div class="laser-beam"></div></div><div class="avatar"></div></div><div class="title">Platinum</div></div>
+        <div class="card c6"><div class="avatar-box"><div class="track"><div class="laser-beam"></div></div><div class="avatar"></div></div><div class="title">Grandmaster</div></div>
+    </div>
+</body>
+</html>

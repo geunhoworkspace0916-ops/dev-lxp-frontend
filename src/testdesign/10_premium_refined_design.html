@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevXP Login - Premium Refined Design</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Base Colors */
+            --bg-body: #050505;
+            --bg-ambient: #09090b;
+
+            /* Text Colors */
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.65);
+            --text-tertiary: rgba(255, 255, 255, 0.4);
+
+            /* Glass Borders */
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --glass-border-light: 1px solid rgba(255, 255, 255, 0.2);
+
+            /* Glass Surfaces */
+            --glass-surface-card: rgba(255, 255, 255, 0.03); 
+            --glass-surface-input: rgba(0, 0, 0, 0.2);
+            --glass-surface-input-focus: rgba(0, 0, 0, 0.35);
+            --btn-bg: rgba(255, 255, 255, 0.05);
+
+            /* Smooth Animated Gradient Theme Colors base */
+            --accent-color: #a855f7; /* Start with Violet */
+            --svg-fill: #ffffff;
+            --gradient-text: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.7) 100%);
+        }
+
+        /* 
+           CSS Animations for Smooth Color Morphing (from version 6)
+        */
+        @keyframes morphAccentBg {
+            0% { background-color: #a855f7; border-color: #a855f7; }
+            25% { background-color: #06b6d4; border-color: #06b6d4; }
+            50% { background-color: #10b981; border-color: #10b981; }
+            75% { background-color: #f43f5e; border-color: #f43f5e; }
+            100% { background-color: #a855f7; border-color: #a855f7; }
+        }
+
+        @keyframes morphBrandIcon {
+            0% { background: linear-gradient(135deg, #c084fc, #9333ea); box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4); }
+            25% { background: linear-gradient(135deg, #67e8f9, #0891b2); box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4); }
+            50% { background: linear-gradient(135deg, #34d399, #059669); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); }
+            75% { background: linear-gradient(135deg, #fb7185, #e11d48); box-shadow: 0 4px 12px rgba(244, 63, 94, 0.4); }
+            100% { background: linear-gradient(135deg, #c084fc, #9333ea); box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4); }
+        }
+
+        @keyframes morphHoverBtn {
+            0% { border-color: #a855f7; background-color: rgba(168, 85, 247, 0.15); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.25); }
+            25% { border-color: #06b6d4; background-color: rgba(6, 182, 212, 0.15); box-shadow: 0 8px 25px rgba(6, 182, 212, 0.25); }
+            50% { border-color: #10b981; background-color: rgba(16, 185, 129, 0.15); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25); }
+            75% { border-color: #f43f5e; background-color: rgba(244, 63, 94, 0.15); box-shadow: 0 8px 25px rgba(244, 63, 94, 0.25); }
+            100% { border-color: #a855f7; background-color: rgba(168, 85, 247, 0.15); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.25); }
+        }
+        
+        @keyframes morphFocusInput {
+            0% { border-color: #a855f7; box-shadow: 0 0 0 1px #a855f7, 0 4px 12px rgba(168, 85, 247, 0.15); }
+            25% { border-color: #06b6d4; box-shadow: 0 0 0 1px #06b6d4, 0 4px 12px rgba(6, 182, 212, 0.15); }
+            50% { border-color: #10b981; box-shadow: 0 0 0 1px #10b981, 0 4px 12px rgba(16, 185, 129, 0.15); }
+            75% { border-color: #f43f5e; box-shadow: 0 0 0 1px #f43f5e, 0 4px 12px rgba(244, 63, 94, 0.15); }
+            100% { border-color: #a855f7; box-shadow: 0 0 0 1px #a855f7, 0 4px 12px rgba(168, 85, 247, 0.15); }
+        }
+
+        /* Ambient Orbs (Smooth version from version 6) */
+        @keyframes morphOrb1 {
+            0%   { background: radial-gradient(circle, rgba(168, 85, 247, 0.6) 0%, rgba(168, 85, 247, 0) 70%); }
+            12%  { background: radial-gradient(circle, rgba(137, 98, 229, 0.6) 0%, rgba(137, 98, 229, 0) 70%); }
+            25%  { background: radial-gradient(circle, rgba(6, 182, 212, 0.6) 0%, rgba(6, 182, 212, 0) 70%); }
+            37%  { background: radial-gradient(circle, rgba(11, 183, 170, 0.6) 0%, rgba(11, 183, 170, 0) 70%); }
+            50%  { background: radial-gradient(circle, rgba(16, 185, 129, 0.6) 0%, rgba(16, 185, 129, 0) 70%); }
+            62%  { background: radial-gradient(circle, rgba(130, 124, 111, 0.6) 0%, rgba(130, 124, 111, 0) 70%); }
+            75%  { background: radial-gradient(circle, rgba(244, 63, 94, 0.6) 0%, rgba(244, 63, 94, 0) 70%); }
+            87%  { background: radial-gradient(circle, rgba(206, 74, 170, 0.6) 0%, rgba(206, 74, 170, 0) 70%); }
+            100% { background: radial-gradient(circle, rgba(168, 85, 247, 0.6) 0%, rgba(168, 85, 247, 0) 70%); }
+        }
+
+        @keyframes morphOrb2 {
+            0%   { background: radial-gradient(circle, rgba(6, 182, 212, 0.5) 0%, rgba(6, 182, 212, 0) 70%); }
+            12%  { background: radial-gradient(circle, rgba(11, 183, 170, 0.5) 0%, rgba(11, 183, 170, 0) 70%); }
+            25%  { background: radial-gradient(circle, rgba(16, 185, 129, 0.5) 0%, rgba(16, 185, 129, 0) 70%); }
+            37%  { background: radial-gradient(circle, rgba(130, 124, 111, 0.5) 0%, rgba(130, 124, 111, 0) 70%); }
+            50%  { background: radial-gradient(circle, rgba(244, 63, 94, 0.5) 0%, rgba(244, 63, 94, 0) 70%); }
+            62%  { background: radial-gradient(circle, rgba(206, 74, 170, 0.5) 0%, rgba(206, 74, 170, 0) 70%); }
+            75%  { background: radial-gradient(circle, rgba(168, 85, 247, 0.5) 0%, rgba(168, 85, 247, 0) 70%); }
+            87%  { background: radial-gradient(circle, rgba(137, 98, 229, 0.5) 0%, rgba(137, 98, 229, 0) 70%); }
+            100% { background: radial-gradient(circle, rgba(6, 182, 212, 0.5) 0%, rgba(6, 182, 212, 0) 70%); }
+        }
+
+        @keyframes morphOrb3 {
+            0%   { background: radial-gradient(circle, rgba(251, 113, 133, 0.4) 0%, rgba(251, 113, 133, 0) 70%); }
+            12%  { background: radial-gradient(circle, rgba(221, 122, 192, 0.4) 0%, rgba(221, 122, 192, 0) 70%); }
+            25%  { background: radial-gradient(circle, rgba(192, 132, 252, 0.4) 0%, rgba(192, 132, 252, 0) 70%); }
+            37%  { background: radial-gradient(circle, rgba(147, 182, 250, 0.4) 0%, rgba(147, 182, 250, 0) 70%); }
+            50%  { background: radial-gradient(circle, rgba(103, 232, 249, 0.4) 0%, rgba(103, 232, 249, 0) 70%); }
+            62%  { background: radial-gradient(circle, rgba(77, 221, 201, 0.4) 0%, rgba(77, 221, 201, 0) 70%); }
+            75%  { background: radial-gradient(circle, rgba(52, 211, 153, 0.4) 0%, rgba(52, 211, 153, 0) 70%); }
+            87%  { background: radial-gradient(circle, rgba(151, 162, 143, 0.4) 0%, rgba(151, 162, 143, 0) 70%); }
+            100% { background: radial-gradient(circle, rgba(251, 113, 133, 0.4) 0%, rgba(251, 113, 133, 0) 70%); }
+        }
+
+        /* 
+           Glimmer Border Animation (Improvement #4)
+           Creates a moving light effect around the border of the main container
+        */
+        @keyframes borderGlimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 
+           Floating Label Animation (Improvement #2)
+        */
+        @keyframes floatLabelUp {
+            from { transform: translateY(0); font-size: 1rem; color: var(--text-tertiary); }
+            to { transform: translateY(-24px); font-size: 0.8rem; color: var(--text-secondary); }
+        }
+
+        /* 
+           Spinner Animation (Improvement #2)
+        */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard Variable', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Effects */
+        .bg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            background: var(--bg-ambient);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.85;
+            mix-blend-mode: screen; 
+            animation: float 25s infinite ease-in-out alternate;
+        }
+
+        .orb-1 {
+            width: 900px;
+            height: 900px;
+            top: -200px;
+            left: -200px;
+            animation: float 25s infinite ease-in-out alternate, morphOrb1 30s linear infinite;
+        }
+
+        .orb-2 {
+            width: 700px;
+            height: 700px;
+            bottom: -100px;
+            right: -100px;
+            animation: float 28s infinite ease-in-out alternate-reverse, morphOrb2 30s linear infinite;
+        }
+
+        .orb-3 {
+            width: 600px;
+            height: 600px;
+            top: 20%;
+            left: 45%;
+            animation: float 22s infinite ease-in-out alternate, morphOrb3 30s linear infinite;
+        }
+
+        .noise-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.04;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(70px, -60px) scale(1.15) rotate(5deg); }
+            66% { transform: translate(-40px, 50px) scale(0.9) rotate(-5deg); }
+            100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+        }
+
+        /* 
+           Layout & Glass Container
+           Improvement #4: Glimmering Border using a wrapper
+        */
+        .glass-wrapper {
+            position: relative;
+            padding: 1px; /* This padding creates the border width */
+            border-radius: 33px;
+            margin: 40px;
+            z-index: 10;
+            /* Animated gradient border */
+            background: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.05),
+                rgba(255, 255, 255, 0.3),
+                rgba(255, 255, 255, 0.05),
+                rgba(168, 85, 247, 0.4), /* Hints of theme colors in the border */
+                rgba(255, 255, 255, 0.05)
+            );
+            background-size: 400% 400%;
+            animation: borderGlimmer 12s ease infinite;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 700px;
+            background: rgba(18, 22, 33, 0.5); /* Slightly darker to contrast inner panels */
+            border-radius: 32px;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            overflow: hidden;
+            position: relative; /* For nested absolute elements */
+        }
+
+        /* Hero Section */
+        .hero-section {
+            flex: 1.2;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 50%;
+            top: -50px;
+            left: -50px;
+            backdrop-filter: blur(15px);
+            z-index: -1;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: morphBrandIcon 30s linear infinite;
+        }
+
+        .brand-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--svg-fill);
+        }
+
+        .brand-name {
+            font-size: 1.25rem;
+            font-weight: 800; /* Typography Improvement: Bolder */
+            letter-spacing: 0.02em;
+        }
+
+        /* Typography Improvement: Metallic text gradient */
+        .hero-section h1 {
+            font-size: 4rem; /* Slightly larger */
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 40%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(255,255,255,0.1); /* Subtle glow */
+        }
+
+        .hero-section p {
+            font-size: 1.15rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 440px;
+        }
+
+        .feature-list {
+            margin-top: 32px;
+            list-style: none;
+            color: var(--text-secondary);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Improvement #1: Depth parsing - inner glass panels */
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, background 0.3s ease;
+            width: fit-content;
+        }
+
+        .feature-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Auth Section */
+        .auth-section {
+            flex: 1;
+            padding: 80px 60px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.05) 100%); /* Subtle gradient back */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+
+        /* Improvement #1: Depth for Login Card */
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.2); /* Deepen inner card */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+        }
+
+        .login-card h2 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .login-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* Improvement #2 & #3: Floating Labels & Typography */
+        .input-group {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 20px;
+            top: 18px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none; /* Let clicks pass through to input */
+            z-index: 2;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+        
+        /* Inner depth for inputs */
+        .input-wrapper input {
+            width: 100%;
+            padding: 24px 20px 8px 20px; /* Space for floating label */
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.2); /* Inner shadow for depth */
+        }
+
+        /* Float the label when input is focused OR has value (using placeholder-shown trick) */
+        .input-wrapper input:focus + label,
+        .input-wrapper input:not(:placeholder-shown) + label {
+            transform: translateY(-14px);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* To make the placeholder-shown trick work cleanly without showing standard placeholders */
+        .input-wrapper input::placeholder {
+            color: transparent; 
+        }
+
+        .input-wrapper input:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .input-wrapper input:focus {
+            background: rgba(0, 0, 0, 0.4);
+            animation: morphFocusInput 30s linear infinite; /* Keeps the animated border */
+        }
+
+        .options-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            font-size: 0.875rem;
+        }
+
+        /* Improvement #2: Springy Checkbox Animation */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.15);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Spring bounce */
+        }
+        
+        .animated-checkbox:checked {
+            animation: morphAccentBg 30s linear infinite !important;
+            border-color: transparent !important;
+            transform: scale(1.1); /* Slight pop when checked */
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 7px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            opacity: 0;
+            animation: drawCheck 0.3s 0.1s forwards; /* Draw the checkmark */
+        }
+
+        @keyframes drawCheck {
+            0% { height: 0; width: 0; opacity: 1; }
+            50% { height: 0; width: 5px; opacity: 1; }
+            100% { height: 10px; width: 5px; opacity: 1; }
+        }
+
+        .forgot-password {
+            color: var(--text-tertiary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .forgot-password:hover {
+            color: #ffffff;
+        }
+
+        /* Improvement #2: State-aware Button */
+        .login-btn {
+            width: 100%;
+            height: 54px; /* Fixed height to prevent jump on loading state */
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .login-btn:hover:not(.loading) {
+            transform: translateY(-2px);
+            animation: morphHoverBtn 30s linear infinite;
+        }
+
+        .login-btn:hover:not(.loading)::before {
+            left: 150%;
+        }
+
+        /* Loading state classes */
+        .login-btn .btn-text {
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .login-btn .spinner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .login-btn.loading {
+            pointer-events: none;
+            background: rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.05);
+        }
+
+        .login-btn.loading .btn-text {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .login-btn.loading .spinner {
+            opacity: 1;
+            transform: scale(1);
+            animation: spin 1s linear infinite;
+        }
+
+        .signup-prompt {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+        }
+
+        .signup-prompt a {
+            color: var(--text-primary);
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 6px;
+            position: relative;
+        }
+
+        /* Underline animation on hover */
+        .signup-prompt a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--text-primary);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .signup-prompt a:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- Wrapping container for the glimmer border -->
+    <div class="glass-wrapper">
+        <div class="glass-container">
+            <section class="hero-section">
+                <div class="hero-decoration"></div>
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" />
+                        </svg>
+                    </div>
+                    <div class="brand-name">DevXP</div>
+                </div>
+
+                <h1>나만의 개발 여정,<br />경험치가 되다</h1>
+                <p>디테일이 살아있는 프리미엄 글래스모피즘. 마이크로 인터랙션과 고도화된 깊이감으로 몰입을 완성합니다.</p>
+
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <span class="feature-icon">✨</span> 겹겹이 쌓인 유리 패널의 입체적 깊이감 (Depth)
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">🔍</span> 반응형 플로팅 라벨과 스프링 체크박스 애니메이션
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">💎</span> 반짝이는 테두리(Glimmer)와 세련된 타이포그래피
+                    </li>
+                </ul>
+            </section>
+
+            <section class="auth-section">
+                <div class="login-card">
+                    <h2>로그인</h2>
+                    <p>성장의 여정을 계속 이어가세요.</p>
+
+                    <form id="loginForm" onsubmit="handleLogin(event);">
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <!-- 'placeholder' is required but made transparent to trigger :placeholder-shown trick -->
+                                <input type="email" id="email" placeholder=" " required>
+                                <label for="email">E-mail Address</label>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <input type="password" id="password" placeholder=" " required>
+                                <label for="password">Password</label>
+                            </div>
+                        </div>
+
+                        <div class="options-group">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" class="animated-checkbox" checked>
+                                <span>로그인 유지</span>
+                            </label>
+                            <a href="#" class="forgot-password">비밀번호 찾기</a>
+                        </div>
+
+                        <button type="submit" class="login-btn" id="loginBtn">
+                            <span class="btn-text">ERP 접속하기</span>
+                            <div class="spinner"></div>
+                        </button>
+
+                        <div class="signup-prompt">
+                            아직 퀘스트를 시작하지 않으셨나요? <a href="#">회원가입</a>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Simple JS to demonstrate micro-interactions like loading states -->
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            
+            // Add loading state
+            btn.classList.add('loading');
+
+            // Simulate API call delay (2 seconds), then reset for demo purposes
+            setTimeout(() => {
+                btn.classList.remove('loading');
+                // You would normally redirect here
+                console.log("Login sequence complete");
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

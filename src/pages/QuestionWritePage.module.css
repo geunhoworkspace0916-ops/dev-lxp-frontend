@@ -1,0 +1,279 @@
+.writePageInner {
+    min-height: 100vh;
+    background: transparent;
+    position: relative;
+    padding-bottom: 200px;
+}
+
+.topNav {
+    padding: 16px 48px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.backBtn {
+    background: var(--glass-surface-card);
+    border: var(--glass-border-sidebar);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    backdrop-filter: var(--glass-blur);
+}
+
+.backBtn:hover {
+    color: var(--text-primary);
+    background: var(--glass-surface-card-hover);
+    border-color: var(--accent-color);
+}
+
+.zenContainer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0px 40px 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sharp Title Area Card - Ultra Compact */
+.titleArea {
+    background: var(--glass-surface-base);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border-strong);
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--glass-shadow);
+}
+
+.pageMetaRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.modeBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.14);
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.modeHint {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.titleInput {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--glass-border-sidebar);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    padding: 0 0 6px 0;
+    width: 100%;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    transition: all 0.4s ease;
+}
+
+.titleInput::placeholder {
+    color: var(--text-through);
+}
+
+.titleInput:focus {
+    outline: none;
+    border-bottom-color: var(--accent-color);
+    text-shadow: var(--neon-glow);
+}
+
+.tagsArea {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    position: relative;
+}
+
+.tagPrefix {
+    position: absolute;
+    left: 14px;
+    color: var(--accent-color);
+    font-weight: 900;
+    opacity: 0.8;
+    pointer-events: none;
+    font-size: 0.9rem;
+}
+
+.tagsInput {
+    background: var(--glass-surface-input);
+    border: var(--glass-border);
+    border-radius: 10px;
+    padding: 10px 16px 10px 28px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    width: 100%;
+    max-width: 280px;
+    transition: all 0.3s ease;
+}
+
+.tagsInput:focus {
+    outline: none;
+    background: var(--glass-surface-input-focus);
+    border-color: var(--accent-color);
+}
+
+.editorWrapper {
+    position: relative;
+    border-radius: 20px;
+    background: var(--glass-surface-base);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border-strong);
+    box-shadow: var(--glass-shadow-large);
+    overflow: hidden;
+}
+
+.editorWrapper:focus-within {
+    border-color: var(--accent-color);
+}
+
+/* MdEditor Customization - Theme Adaptive */
+:global(.md-editor) {
+    --md-bk-color: transparent !important;
+}
+
+:global(.md-editor-toolbar-wrapper) {
+    background: var(--alpha-white-02) !important;
+    border-bottom: var(--glass-border-sidebar) !important;
+}
+
+.writingTip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+    padding: 10px 16px;
+    background: var(--glass-surface-selected);
+    border-radius: 10px;
+    border: var(--glass-border-sidebar);
+}
+
+.tipIcon {
+    color: var(--accent-color);
+}
+
+/* Floating Action Pill - Bottom Right */
+.bottomActions {
+    position: sticky;
+    bottom: 16px;
+    margin: 40px 0 0 auto;
+    width: fit-content;
+    background: var(--glass-surface-sidebar);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border-strong);
+    border-radius: 100px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--glass-shadow-large);
+    z-index: 100;
+}
+
+.cancelAction {
+    padding: 10px 24px;
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 100px;
+    transition: all 0.2s;
+}
+
+.cancelAction:hover {
+    color: var(--text-primary);
+    background: var(--glass-surface-nav-hover);
+}
+
+.submitAction {
+    padding: 10px 32px;
+    background: var(--accent-gradient);
+    border: var(--glass-border-light);
+    border-radius: 100px;
+    color: white;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-selected);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.submitAction:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+.stateBox {
+    max-width: 680px;
+    margin: 120px auto 0;
+    padding: 28px;
+    border-radius: 20px;
+    border: var(--glass-border-strong);
+    background: var(--glass-surface-base);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.inlineAction {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--alpha-white-10);
+    background: var(--glass-surface-card);
+    color: var(--text-primary);
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .topNav {
+        padding: 16px;
+    }
+
+    .zenContainer {
+        padding: 0 16px 120px;
+    }
+
+    .bottomActions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

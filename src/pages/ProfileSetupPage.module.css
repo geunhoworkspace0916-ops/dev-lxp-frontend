@@ -1,0 +1,361 @@
+.pageContainer {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.themeToggleWrapper {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+}
+
+.setupCard {
+    background: var(--glass-surface-card);
+    border: var(--glass-border-strong);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(20px);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.iconWrapper {
+    width: 64px;
+    height: 64px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.headerIcon {
+    font-size: 2rem;
+}
+
+.title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ─── Form Grid ───────────────────────────────────────────────────────────── */
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fullWidth {
+    grid-column: span 2;
+}
+
+.label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+}
+
+.required {
+    color: #ef4444;
+}
+
+.labelHint {
+    font-weight: 500;
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    margin-left: 6px;
+}
+
+/* ─── Select (Dropdown) ───────────────────────────────────────────────────── */
+
+.selectWrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+}
+
+.select {
+    width: 100%;
+    padding: 12px 36px 12px 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--alpha-white-10);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.25s;
+}
+
+.select:hover {
+    border-color: var(--alpha-white-20);
+}
+
+.select:focus {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.select option {
+    background: #1e1e24;
+    color: white;
+}
+
+.select option:disabled {
+    color: #6b7280;
+}
+
+.selectCaret {
+    position: absolute;
+    right: 16px;
+    pointer-events: none;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+:global(body.light-theme) .select {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+}
+
+:global(body.light-theme) .select option {
+    background: white;
+    color: black;
+}
+
+:global(body.light-theme) .select:focus {
+    background: white;
+    border-color: var(--accent-color);
+}
+
+.input {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--alpha-white-10);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.25s;
+}
+
+.input:hover {
+    border-color: var(--alpha-white-20);
+}
+
+.input:focus {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.input::placeholder {
+    color: var(--text-tertiary);
+}
+
+:global(body.light-theme) .input {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+}
+
+:global(body.light-theme) .input:focus {
+    background: white;
+    border-color: var(--accent-color);
+}
+
+/* ─── Multi-select Chip Grid ──────────────────────────────────────────────── */
+
+.chipGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--alpha-white-10);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.chip:hover {
+    border-color: var(--alpha-white-25);
+    color: var(--text-primary);
+    background: var(--alpha-white-08);
+    transform: translateY(-2px);
+}
+
+.chipSelected {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.chipSelected:hover {
+    background: rgba(99, 102, 241, 0.22);
+}
+
+.chipCheck {
+    font-size: 0.75rem;
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.chipSummary {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 12px;
+    padding: 8px 14px;
+    background: var(--alpha-white-03);
+    border: 1px solid var(--alpha-white-05);
+    border-radius: 10px;
+}
+
+/* Light theme overrides for chips */
+:global(body.light-theme) .chip {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--text-secondary);
+}
+
+:global(body.light-theme) .chip:hover {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+:global(body.light-theme) .chipSelected {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+}
+
+:global(body.light-theme) .chipSummary {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ─── Actions ─────────────────────────────────────────────────────────────── */
+
+.actionRow {
+    grid-column: span 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--alpha-white-10);
+}
+
+:global(body.light-theme) .actionRow {
+    border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+.skipBtn {
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.skipBtn:hover {
+    color: var(--text-primary);
+}
+
+.submitBtn {
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+
+.submitBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.submitBtn:disabled {
+    background: var(--alpha-white-10);
+    color: var(--text-tertiary);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+:global(body.light-theme) .submitBtn:disabled {
+    background: rgba(0, 0, 0, 0.1);
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.submitBtn span {
+    transition: transform 0.2s;
+}
+
+.submitBtn:hover:not(:disabled) span {
+    transform: translateX(4px);
+}

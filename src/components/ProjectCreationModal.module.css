@@ -1,0 +1,354 @@
+.overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modalContainer {
+    background: var(--glass-surface-widget);
+    border: 1px solid var(--alpha-white-15);
+    border-radius: 16px;
+    width: 600px;
+    max-width: 90vw;
+    max-height: 90vh;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(99, 102, 241, 0.1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.closeBtn {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 10;
+}
+.closeBtn:hover { color: var(--text-primary); }
+
+/* Step 1 */
+.step1Container {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.modalTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.modalSubTitle {
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.bigButtonsRow {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+}
+
+.bigTypeBtn {
+    flex: 1;
+    background: var(--glass-surface-nav);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 30px 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.typeIcon {
+    font-size: 3rem;
+}
+
+.bigTypeBtn h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+.bigTypeBtn p {
+    margin: 0;
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+}
+
+.bigTypeBtn:hover {
+    border-color: var(--accent-color);
+    background: var(--glass-surface-nav-active);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+}
+.bigTypeBtn:active {
+    transform: scale(0.96);
+}
+
+.stepIndicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+.stepDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--glass-border-widget);
+    transition: all 0.3s;
+}
+.stepDotActive {
+    background: var(--accent-color);
+    width: 24px;
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+}
+
+/* Step 2 */
+.step2Container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 85vh;
+}
+
+.modalHeader {
+    padding: 24px 32px 16px;
+    border-bottom: 1px solid var(--glass-border-widget);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.backBtn {
+    background: transparent;
+    border: none;
+    color: var(--accent-color);
+    cursor: pointer;
+    align-self: flex-start;
+    padding: 0;
+    font-weight: 600;
+}
+
+.formScrollable {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.formRow {
+    display: flex;
+    gap: 16px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 0; /* flex item 기본 min-width:auto 를 해제해 자식 콘텐츠가 부모를 밀어내지 않게 */
+}
+
+.label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.input, .select, .textarea {
+    background: var(--alpha-white-05);
+    border: 1px solid var(--alpha-white-10);
+    color: var(--text-primary);
+    padding: 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    color-scheme: dark; /* 브라우저 기본 드롭다운 테마 강제 */
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* 긴 repo/branch 이름이 select 박스를 넘지 못하게 말줄임 처리 */
+.select {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.select option {
+    background-color: #1a1a2e; /* 드롭다운 배경색 명시 */
+    color: white;
+}
+
+:global(.light-theme) .select option {
+    background-color: white;
+    color: #0f172a;
+}
+
+:global(.light-theme) .select {
+    color-scheme: light;
+}
+.input:focus, .select:focus, .textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: var(--alpha-white-10);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.addInputRow {
+    display: flex;
+    gap: 8px;
+}
+
+.smallAddBtn {
+    background: var(--glass-surface-nav-active);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border-widget);
+    padding: 0 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.smallAddBtn:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+.memberList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.memberChip {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--text-primary);
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.memberChip button {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+}
+.memberChip button:hover { color: #ef4444; }
+
+/* Friend Selection */
+.friendSearchContainer {
+    position: relative;
+    width: 100%;
+}
+
+.friendDropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--glass-surface-widget);
+    border: 1px solid var(--glass-border-widget);
+    border-radius: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+}
+
+.friendOption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.friendOption:hover {
+    background: var(--alpha-white-08);
+}
+
+.friendAvatarSmall {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+}
+
+.stackGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.stackChip {
+    background: var(--glass-surface-nav);
+    border: 1px solid var(--glass-border-widget);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.stackActive {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.footer {
+    padding: 20px 32px;
+    border-top: 1px solid var(--glass-border-widget);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.primaryBtn {
+    background: var(--accent-gradient);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+}
+.primaryBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+}
+.primaryBtn:active {
+    transform: scale(0.98);
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevXP Tiers - Minimal HUD</title>
+    <style>
+        :root {
+            --bg-color: #030712;
+            --t1: #a1a1aa; /* Iron */
+            --t2: #ea580c; /* Bronze */
+            --t3: #cbd5e1; /* Silver */
+            --t4: #facc15; /* Gold */
+            --t5: #2dd4bf; /* Platinum */
+            --t6: #ec4899; /* Grandmaster */
+        }
+        body {
+            background-color: var(--bg-color); color: #fff; font-family: 'Inter', sans-serif;
+            display: flex; flex-direction: column; align-items: center; padding: 50px;
+        }
+        .header { text-align: center; margin-bottom: 50px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; max-width: 900px; }
+        
+        .card {
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .hud-container {
+            position: relative; width: 140px; height: 140px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px;
+        }
+
+        .avatar { width: 90px; height: 90px; border-radius: 50%; background: url('https://avatars.githubusercontent.com/u/9919?v=4') center/cover; }
+
+        .ring { position: absolute; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 1px solid transparent; }
+        
+        /* T1 Iron */
+        .c1 .r1 { width: 110px; height: 110px; border-color: rgba(161, 161, 170, 0.4); }
+
+        /* T2 Bronze */
+        .c2 .r1 { width: 110px; height: 110px; border-top: 2px solid var(--t2); animation: spin 4s linear infinite; }
+        .c2 .r2 { width: 120px; height: 120px; border-bottom: 1px dotted var(--t2); animation: spin 8s linear infinite reverse; }
+
+        /* T3 Silver */
+        .c3 .r1 { width: 110px; height: 110px; border-left: 2px solid var(--t3); border-right: 2px solid var(--t3); animation: spin 3s linear infinite; }
+        .c3 .r2 { width: 124px; height: 124px; border: 1px dashed var(--t3); animation: spin 6s linear infinite reverse; }
+
+        /* T4 Gold */
+        .c4 .r1 { width: 110px; height: 110px; border: 2px solid var(--t4); border-top-color: transparent; animation: spin 2s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+        .c4 .r2 { width: 126px; height: 126px; border: 2px dashed rgba(250, 204, 21, 0.5); border-left-color: var(--t4); animation: spin 4s linear infinite reverse; filter: drop-shadow(0 0 5px var(--t4)); }
+        .c4 .r3 { width: 138px; height: 138px; border-bottom: 1px solid var(--t4); animation: spin 10s linear infinite; }
+
+        /* T5 Platinum */
+        .c5 .r1 { width: 110px; height: 110px; border: 3px solid var(--t5); box-shadow: 0 0 10px var(--t5), inset 0 0 5px var(--t5); border-radius: 50%; clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%); animation: spin 1.5s linear infinite; }
+        .c5 .r2 { width: 124px; height: 124px; border: 1px solid var(--t5); animation: spin 3s linear infinite reverse; }
+        .c5 .r3 { width: 138px; height: 138px; border: 1px dotted var(--t5); animation: spin 5s linear infinite; opacity: 0.5; }
+
+        /* T6 Grandmaster */
+        .c6 .r1 { width: 110px; height: 110px; border: 3px solid var(--t6); filter: drop-shadow(0 0 15px var(--t6)); clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0 50%); animation: spin 1s linear infinite; }
+        .c6 .r2 { width: 120px; height: 120px; border: 2px dashed var(--t6); animation: spin 2s linear infinite reverse; filter: drop-shadow(0 0 5px var(--t6)); }
+        .c6 .r3 { width: 132px; height: 132px; border: 4px solid var(--t6); border-top-color: transparent; border-bottom-color: transparent; animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite; }
+        .c6 .r4 { width: 144px; height: 144px; border: 1px solid rgba(236, 72, 153, 0.3); animation: spin 10s linear infinite; }
+
+        @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        .title { font-size: 1.2rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+        .c1 .title { color: var(--t1); } .c2 .title { color: var(--t2); } .c3 .title { color: var(--t3); }
+        .c4 .title { color: var(--t4); text-shadow: 0 0 10px var(--t4); }
+        .c5 .title { color: var(--t5); text-shadow: 0 0 15px var(--t5); }
+        .c6 .title { color: var(--t6); text-shadow: 0 0 20px var(--t6); }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Variation 16</h1>
+        <p>Minimalist Orbital HUD</p>
+    </div>
+    <div class="grid">
+        <div class="card c1"><div class="hud-container"><div class="ring r1"></div><div class="avatar"></div></div><div class="title">Iron</div></div>
+        <div class="card c2"><div class="hud-container"><div class="ring r1"></div><div class="ring r2"></div><div class="avatar"></div></div><div class="title">Bronze</div></div>
+        <div class="card c3"><div class="hud-container"><div class="ring r1"></div><div class="ring r2"></div><div class="avatar"></div></div><div class="title">Silver</div></div>
+        <div class="card c4"><div class="hud-container"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="avatar"></div></div><div class="title">Gold</div></div>
+        <div class="card c5"><div class="hud-container"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="avatar"></div></div><div class="title">Platinum</div></div>
+        <div class="card c6"><div class="hud-container"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="avatar"></div></div><div class="title">Grandmaster</div></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,373 @@
+.wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.drawer {
+    position: relative;
+    width: 360px;
+    height: 100%;
+    background: var(--glass-surface-sidebar);
+    backdrop-filter: blur(40px);
+    border-left: 1px solid var(--alpha-white-10);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.header {
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--alpha-white-05);
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.closeBtn {
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+.closeBtn:hover { color: var(--text-primary); }
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.sectionTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.sectionHeaderRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.sectionHeaderRow .sectionTitle {
+    margin-bottom: 0;
+}
+
+.sectionCount {
+    min-width: 28px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--alpha-white-05);
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Invites */
+.inviteItem {
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.inviteText {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+.inviteText strong { color: var(--accent-color); }
+
+.inviteMeta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.acceptBtn, .declineBtn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.acceptBtn {
+    background: var(--accent-gradient);
+    color: white;
+}
+.declineBtn {
+    background: var(--alpha-white-05);
+    color: var(--text-tertiary);
+    border: 1px solid var(--alpha-white-10);
+}
+.declineBtn:hover { border-color: #ef4444; color: #ef4444; }
+
+/* Friends */
+.friendItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+.friendItem:hover { background: var(--alpha-white-05); }
+
+.friendAvatar {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: var(--accent-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+}
+
+.statusDot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background: #94a3b8;
+    border: 2px solid #0f172a;
+    border-radius: 50%;
+}
+.statusDot.online { background: #10b981; }
+
+.friendInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.friendName {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.friendStatus {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+
+
+.divider {
+    height: 1px;
+    background: var(--alpha-white-05);
+}
+
+.emptyText {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    text-align: center;
+    padding: 12px;
+}
+
+.addFriendForm {
+    display: flex;
+    gap: 8px;
+}
+
+.addInput {
+    flex: 1;
+    background: var(--alpha-white-05);
+    border: 1px solid var(--alpha-white-10);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.addInput:focus {
+    background: var(--alpha-white-10);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.addBtn {
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: 8px;
+    padding: 0 16px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.addBtn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.searchResults {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.searchResultItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--alpha-white-05);
+    border: 1px solid var(--alpha-white-10);
+}
+
+.searchResultItem .acceptBtn,
+.searchResultItem .declineBtn {
+    flex: 0 0 auto;
+    min-width: 64px;
+}
+
+.searchResultMeta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.searchHint {
+    margin-top: 12px;
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+}
+
+.friendActions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.friendItem:hover .friendActions {
+    opacity: 1;
+}
+
+.miniBtn {
+    background: var(--alpha-white-05);
+    border: 1px solid var(--alpha-white-10);
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.miniBtn:hover {
+    background: var(--alpha-white-15);
+    transform: scale(1.1);
+}
+
+.editMode {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.editInput {
+    flex: 1;
+    background: var(--alpha-white-10);
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.saveBtn, .cancelBtn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.saveBtn:hover {
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.cancelBtn:hover {
+    background: rgba(255, 107, 107, 0.2);
+}

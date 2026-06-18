@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevXP Tier System Showcase</title>
+    <style>
+        :root {
+            --bg-color: #09090b;
+            --text-main: #f4f4f5;
+            --text-sub: #a1a1aa;
+            
+            /* Tier Colors */
+            --t1-main: #52525b; /* Novice (Iron) */
+            --t1-glow: rgba(82, 82, 91, 0.5);
+
+            --t2-main: #b45309; /* Apprentice (Bronze) */
+            --t2-light: #f59e0b;
+            --t2-glow: rgba(245, 158, 11, 0.5);
+
+            --t3-main: #94a3b8; /* Specialist (Silver) */
+            --t3-light: #e2e8f0;
+            --t3-glow: rgba(226, 232, 240, 0.6);
+
+            --t4-main: #eab308; /* Expert (Gold) */
+            --t4-light: #fef08a;
+            --t4-glow: rgba(234, 179, 8, 0.7);
+
+            --t5-main: #10b981; /* Master (Emerald/Platinum) */
+            --t5-light: #6ee7b7;
+            --t5-glow: rgba(16, 185, 129, 0.8);
+            --t5-sec: #06b6d4; /* Cyan tint */
+
+            --t6-main: #ec4899; /* Grandmaster (Magenta/Neon) */
+            --t6-light: #f472b6;
+            --t6-glow: #ec4899;
+            --t6-sec: #8b5cf6; /* Purple tint */
+            --t6-third: #06b6d4; /* Cyan tint */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff, var(--text-sub));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-sub);
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px 60px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .tier-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tier-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        /* Avatar Container Base */
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-image: url('https://avatars.githubusercontent.com/u/9919?v=4');
+            background-size: cover;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* -------------------------------------
+           TIER 1: NOVICE (IRON) 
+           ------------------------------------- */
+        .t1-border {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            border: 4px solid var(--t1-main);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 0 15px rgba(0,0,0,0.5);
+            opacity: 0.8;
+            z-index: 5;
+        }
+        .t1-emblem {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #71717a, #3f3f46);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid #a1a1aa;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+        }
+
+        /* -------------------------------------
+           TIER 2: APPRENTICE (BRONZE) 
+           ------------------------------------- */
+        .t2-border {
+            position: absolute;
+            top: -4px; left: -4px; right: -4px; bottom: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--t2-light), var(--t2-main), #78350f, var(--t2-main));
+            z-index: 5;
+            padding: 4px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            box-shadow: 0 0 15px var(--t2-glow);
+            animation: rotateBg 4s linear infinite;
+        }
+        .t2-emblem {
+            width: 54px; height: 54px;
+            background: linear-gradient(135deg, var(--t2-light), var(--t2-main));
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 15px var(--t2-glow);
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .t2-emblem::after {
+            content:''; position: absolute; top:2px; left:2px; right:2px; bottom:2px;
+            background: rgba(0,0,0,0.4);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        }
+
+        /* -------------------------------------
+           TIER 3: SPECIALIST (SILVER) 
+           ------------------------------------- */
+        .t3-border {
+            position: absolute;
+            top: -6px; left: -6px; right: -6px; bottom: -6px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent 0%, var(--t3-light) 10%, transparent 20%, transparent 50%, var(--t3-light) 60%, transparent 70%);
+            z-index: 5;
+            animation: rotateBg 3s linear infinite;
+        }
+        .t3-inner {
+            position: absolute;
+            top:0; left:0; right:0; bottom:0;
+            border-radius: 50%;
+            border: 3px solid var(--t3-main);
+            box-shadow: 0 0 20px var(--t3-glow), inset 0 0 10px var(--t3-glow);
+            z-index: 6;
+        }
+        .t3-emblem {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, var(--t3-light), var(--t3-main));
+            clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 20px var(--t3-glow);
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .t3-emblem::before {
+            content:''; position: absolute; width: 100%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), transparent);
+            transform: translateX(-100%) skewX(-15deg);
+            animation: shine 2s infinite;
+        }
+
+        /* -------------------------------------
+           TIER 4: EXPERT (GOLD) 
+           ------------------------------------- */
+        .t4-border {
+            position: absolute;
+            top: -6px; left: -6px; right: -6px; bottom: -6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fef08a, #eab308, #ca8a04, #fef08a);
+            background-size: 200% 200%;
+            z-index: 5;
+            padding: 4px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: gradientShift 2s ease-in-out infinite alternate;
+        }
+        .t4-pulse {
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border-radius: 50%;
+            border: 2px solid var(--t4-light);
+            z-index: 4;
+            animation: pulseGold 2s ease-out infinite;
+        }
+        .t4-emblem {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, #fef08a, #eab308);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(234, 179, 8, 0.4); /* Used a wrapper drop-shadow below for true shape glow */
+        }
+        .t4-wrapper {
+            filter: drop-shadow(0 0 15px var(--t4-glow));
+        }
+
+        /* -------------------------------------
+           TIER 5: MASTER (EMERALD/PLATINUM CRYSTAL) 
+           ------------------------------------- */
+        .t5-border {
+            position: absolute;
+            top: -8px; left: -8px; right: -8px; bottom: -8px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--t5-light), var(--t5-sec), var(--t5-main), var(--t5-sec), var(--t5-light));
+            z-index: 5;
+            padding: 6px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: rotateBg 2.5s linear infinite;
+        }
+        .t5-glass {
+            position: absolute;
+            top: -8px; left: -8px; right: -8px; bottom: -8px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.8);
+            box-shadow: inset 0 0 20px var(--t5-glow), 0 0 30px var(--t5-glow);
+            z-index: 6;
+            mix-blend-mode: overlay;
+        }
+        .t5-emblem {
+            width: 66px; height: 66px;
+            background: linear-gradient(135deg, var(--t5-light), var(--t5-sec));
+            clip-path: polygon(50% 0%, 85% 15%, 100% 50%, 85% 85%, 50% 100%, 15% 85%, 0% 50%, 15% 15%);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .t5-emblem::after {
+            content: ''; position: absolute;
+            top: 2px; left: 2px; right: 2px; bottom: 2px;
+            background: rgba(0,0,0,0.2);
+            clip-path: polygon(50% 0%, 85% 15%, 100% 50%, 85% 85%, 50% 100%, 15% 85%, 0% 50%, 15% 15%);
+            backdrop-filter: blur(4px);
+        }
+        .t5-wrapper {
+            filter: drop-shadow(0 0 20px var(--t5-glow)) drop-shadow(0 0 40px rgba(6, 182, 212, 0.4));
+        }
+
+        /* -------------------------------------
+           TIER 6: GRANDMASTER (NEON GLITCH) 
+           ------------------------------------- */
+        .t6-border {
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--t6-main), var(--t6-sec), var(--t6-third), var(--t6-main), var(--t6-sec));
+            z-index: 5;
+            padding: 8px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: rotateBg 1s linear infinite, glitchLayer 2s infinite alternate;
+        }
+        .t6-aura {
+            position: absolute;
+            top: -15px; left: -15px; right: -15px; bottom: -15px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg, var(--t6-third), var(--t6-sec), var(--t6-main), transparent 50%);
+            filter: blur(15px);
+            z-index: 4;
+            animation: rotateBg 1.5s linear infinite reverse;
+            opacity: 0.8;
+        }
+        .t6-emblem {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, var(--t6-light), var(--t6-main), var(--t6-sec));
+            clip-path: polygon(50% -20%, 100% 25%, 80% 100%, 20% 100%, 0% 25%); /* Crown/Star hybrid roughly */
+            clip-path: polygon(50% 0%, 100% 20%, 90% 70%, 50% 100%, 10% 70%, 0% 20%);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            background-size: 200% 200%;
+            animation: gradientShift 1s linear infinite;
+        }
+        .t6-emblem::after {
+            content: ''; position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            background: rgba(0,0,0,0.5);
+            clip-path: polygon(50% 0%, 100% 20%, 90% 70%, 50% 100%, 10% 70%, 0% 20%);
+        }
+        .t6-wrapper {
+            filter: drop-shadow(0 0 25px var(--t6-main)) drop-shadow(0 0 50px var(--t6-sec));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* -------------------------------------
+           TEXT & TITLES 
+           ------------------------------------- */
+        .tier-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .t1-text { color: var(--t1-main); text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        .t2-text { color: var(--t2-light); text-shadow: 0 0 10px var(--t2-glow); }
+        .t3-text { color: var(--t3-light); text-shadow: 0 0 10px var(--t3-glow); }
+        .t4-text { color: var(--t4-light); text-shadow: 0 0 20px var(--t4-glow); }
+        .t5-text { color: var(--t5-light); text-shadow: 0 0 20px var(--t5-glow), 0 0 40px rgba(6,182,212,0.5); }
+        .t6-text { 
+            background: linear-gradient(90deg, var(--t6-light), var(--t6-third));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px var(--t6-main); 
+        }
+
+        .tier-desc {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* -------------------------------------
+           ANIMATIONS 
+           ------------------------------------- */
+        @keyframes rotateBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) skewX(-15deg); }
+            50% { transform: translateX(200%) skewX(-15deg); }
+            100% { transform: translateX(200%) skewX(-15deg); }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        @keyframes pulseGold {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.15); opacity: 0; }
+        }
+        @keyframes glitchLayer {
+            0% { transform: rotate(0deg) skew(0deg); }
+            20% { transform: rotate(1deg) skew(2deg); opacity: 0.8;}
+            25% { transform: rotate(-1deg) skew(-2deg); opacity: 1;}
+            100% { transform: rotate(0deg) skew(0deg); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsive Grid */
+        @media (max-width: 1024px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>DevXP Tier System</h1>
+        <p>Premium 6-Tier Avatar Frames & Emblems Showcase</p>
+    </div>
+
+    <div class="grid">
+        
+        <!-- Tier 1: Novice -->
+        <div class="tier-card">
+            <div class="avatar-container">
+                <div class="t1-border"></div>
+                <div class="avatar-img"></div>
+            </div>
+            <div class="t1-emblem"></div>
+            <div class="tier-title t1-text">Iron</div>
+            <div class="tier-desc">Novice Developer<br>매트 그레이 텍스처와 미니멀한 그림자 처리로 신규 개발자의 차분한 출발을 상징합니다.</div>
+        </div>
+
+        <!-- Tier 2: Apprentice -->
+        <div class="tier-card">
+            <div class="avatar-container">
+                <div class="t2-border"></div>
+                <div class="avatar-img"></div>
+            </div>
+            <div class="t2-emblem"></div>
+            <div class="tier-title t2-text">Bronze</div>
+            <div class="tier-desc">Apprentice Developer<br>은은한 코퍼톤의 반사광 다이내믹 섀도우가 코딩의 열정(웜톤)을 형상화합니다.</div>
+        </div>
+
+        <!-- Tier 3: Specialist -->
+        <div class="tier-card">
+            <div class="avatar-container">
+                <div class="t3-inner"></div>
+                <div class="t3-border"></div>
+                <div class="avatar-img"></div>
+            </div>
+            <div class="t3-emblem"></div>
+            <div class="tier-title t3-text">Silver</div>
+            <div class="tier-desc">Specialist<br>사이버틱한 은빛 크롬 질감과 매끄러운 빔 애니메이션이 날카로운 통찰력을 상징합니다.</div>
+        </div>
+
+        <!-- Tier 4: Expert -->
+        <div class="tier-card">
+            <div class="avatar-container">
+                <div class="t4-pulse"></div>
+                <div class="t4-border"></div>
+                <div class="avatar-img"></div>
+            </div>
+            <div class="t4-wrapper">
+                <div class="t4-emblem"></div>
+            </div>
+            <div class="tier-title t4-text">Gold</div>
+            <div class="tier-desc">Expert Developer<br>황금빛 자체 발광과 천천히 맥동하는(Pulse) 파장 애니메이션으로 압도적인 아우라를 뿜어냅니다.</div>
+        </div>
+
+        <!-- Tier 5: Master -->
+        <div class="tier-card">
+            <div class="avatar-container">
+                <div class="t5-glass"></div>
+                <div class="t5-border"></div>
+                <div class="avatar-img"></div>
+            </div>
+            <div class="t5-wrapper">
+                <div class="t5-emblem"></div>
+            </div>
+            <div class="tier-title t5-text">Platinum</div>
+            <div class="tier-desc">Master Developer<br>에메랄드빛 유리 굴절 효과(Conic Gradient)와 입체적 스펙트럼 광원이 초고수의 경지를 나타냅니다.</div>
+        </div>
+
+        <!-- Tier 6: Grandmaster -->
+        <div class="tier-card">
+            <div class="avatar-container">
+                <div class="t6-aura"></div>
+                <div class="t6-border"></div>
+                <div class="avatar-img"></div>
+            </div>
+            <div class="t6-wrapper">
+                <div class="t6-emblem"></div>
+            </div>
+            <div class="tier-title t6-text" style="filter: drop-shadow(0 0 10px #ec4899);">Grandmaster</div>
+            <div class="tier-desc">Legendary Developer<br>폭발적인 네온 마젠타 글로우와 빛 잔상이 빠르게 소용돌이치는(Aura) 궁극의 글리치 이펙트입니다.</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

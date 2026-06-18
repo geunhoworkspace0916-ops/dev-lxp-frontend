@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevXP Login - Cyberpunk Neon (Yellow / Pink)</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Base Colors */
+            --bg-body: #050505;
+            --bg-ambient: #0d0914; /* Deep purple/black base */
+
+            /* Text Colors */
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.75);
+            --text-tertiary: rgba(255, 255, 255, 0.4);
+
+            /* Glass Borders - more contrast for cyberpunk */
+            --glass-border: 1px solid rgba(255, 255, 255, 0.15);
+            --glass-border-light: 1px solid rgba(255, 255, 255, 0.3);
+
+            /* Glass Surfaces */
+            --glass-surface-card: rgba(15, 10, 25, 0.5); 
+            --glass-surface-input: rgba(0, 0, 0, 0.4);
+            --glass-surface-input-focus: rgba(30, 10, 40, 0.6);
+            --btn-bg: rgba(255, 255, 255, 0.05);
+
+            /* Theme Colors - Cyberpunk (Cyber Yellow + Neon Pink) */
+            --accent-color: #facc15; /* Cyber Yellow */
+            --accent-hover: #eab308;
+            --svg-fill: #171717; /* Dark icon fill inside yellow box */
+            --gradient-text: linear-gradient(180deg, #ffffff 0%, #fef08a 100%); 
+            
+            /* Orb Effects - High contrast Pink and Blue backing up Yellow */
+            --orb-1-grad: radial-gradient(circle, rgba(250, 204, 21, 0.45) 0%, rgba(250, 204, 21, 0) 70%); /* Yellow */
+            --orb-2-grad: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, rgba(236, 72, 153, 0) 70%); /* Neon Pink */
+            --orb-3-grad: radial-gradient(circle, rgba(14, 165, 233, 0.3) 0%, rgba(14, 165, 233, 0) 70%); /* Cyan */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard Variable', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Effects */
+        .bg-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            background: var(--bg-ambient);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.8;
+            animation: float 20s infinite ease-in-out alternate;
+            mix-blend-mode: screen;
+        }
+
+        .orb-1 {
+            width: 800px;
+            height: 800px;
+            background: var(--orb-1-grad);
+            top: -150px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 700px;
+            height: 700px;
+            background: var(--orb-2-grad);
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -4s;
+            animation-direction: alternate-reverse;
+        }
+
+        .orb-3 {
+            width: 500px;
+            height: 500px;
+            background: var(--orb-3-grad);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -8s;
+        }
+
+        /* Grid lines added for cyberpunk flavor */
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.5;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) scale(3);
+            transform-origin: top;
+        }
+
+        .noise-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.06;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(30px, 40px) scale(1.1) rotate(5deg); }
+            100% { transform: translate(-20px, -20px) scale(0.9) rotate(-5deg); }
+        }
+
+        /* Layout */
+        .glass-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 700px;
+            margin: 40px;
+            background: rgba(15, 10, 25, 0.5); 
+            border: var(--glass-border);
+            border-radius: 32px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); 
+            backdrop-filter: blur(24px); /* Slightly less blur for sharper vibe */
+            -webkit-backdrop-filter: blur(24px);
+            z-index: 10;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Subtle glow line bordering the top of the container */
+        .glass-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            opacity: 0.5;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            flex: 1.2;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: var(--glass-surface-card);
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            transform: rotate(45deg);
+            top: 20px;
+            left: -60px;
+            opacity: 0.2;
+            z-index: -1;
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.3);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px; /* Sharper corners */
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.6);
+        }
+
+        .brand-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--svg-fill);
+        }
+
+        .brand-name {
+            font-size: 1.125rem;
+            font-weight: 800; /* Bolder */
+            letter-spacing: 0.05em; /* Wider spacing */
+            text-transform: uppercase;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section p {
+            font-size: 1.125rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 440px;
+        }
+
+        .feature-list {
+            margin-top: 24px;
+            list-style: none;
+            color: var(--text-secondary);
+            padding: 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        /* Auth Section */
+        .auth-section {
+            flex: 1;
+            padding: 80px 60px;
+            background: rgba(0, 0, 0, 0.4); /* Darker backdrop */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-left: var(--glass-border);
+            position: relative;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .login-card h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .login-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--glass-surface-input);
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Slightly sharper border */
+            border-radius: 8px; /* Sharper corners */
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .input-wrapper input:hover {
+            border-color: rgba(250, 204, 21, 0.5);
+        }
+
+        .input-wrapper input:focus {
+            background: var(--glass-surface-input-focus);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+        }
+
+        .options-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            font-size: 0.875rem;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 4px; /* Sharper */
+            background: var(--glass-surface-input);
+            border: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 5px;
+            width: 4px;
+            height: 8px;
+            border: solid #171717; /* Dark checkmark */
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .forgot-password {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .forgot-password:hover {
+            color: var(--accent-color); /* Hover state brings out the yellow */
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent-color);
+            border: none;
+            border-radius: 8px; /* Sharper */
+            color: #171717; /* Dark text on yellow button */
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(250, 204, 21, 0.3);
+            transition: all 0.3s;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(250, 204, 21, 0.5);
+        }
+
+        .login-btn:hover::before {
+            left: 150%;
+        }
+
+        .signup-prompt {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .signup-prompt a {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .signup-prompt a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <div class="cyber-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <div class="glass-container">
+        <section class="hero-section">
+            <div class="hero-decoration"></div>
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" />
+                    </svg>
+                </div>
+                <div class="brand-name">DevXP</div>
+            </div>
+
+            <h1>성장을 해킹하라,<br />한계를 돌파하라.</h1>
+            <p>하이테크 감성의 사이버펑크 네온 테마. 눈에 확 띄는 강렬한 대비로 개발 도구의 전문성과 엣지를 강조합니다.</p>
+
+            <ul class="feature-list">
+                <li>⚡ 강렬하고 힙한 매력의 사이버 네온 글래스모피즘</li>
+                <li>🌱 일일 커밋과 알고리즘 풀이로 쌓이는 내 포트폴리오</li>
+                <li>👾 목표 달성이 즐거워지는 퀘스트 & 배지 시스템</li>
+            </ul>
+        </section>
+
+        <section class="auth-section">
+            <div class="login-card">
+                <h2>로그인</h2>
+                <p>시스템 접근 권한을 확인합니다.</p>
+
+                <form onsubmit="event.preventDefault();">
+                    <div class="input-group">
+                        <label for="email">E-mail Address</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="email" placeholder="sysadm@devxp.com" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Security Key</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <div class="options-group">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" checked>
+                            <span>세션 유지 허용</span>
+                        </label>
+                        <a href="#" class="forgot-password">키를 분실하셨습니까?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">ERP 터미널 접속</button>
+
+                    <div class="signup-prompt">
+                        접근 권한이 없으십니까? <a href="#">유저 등록</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

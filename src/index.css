@@ -1,0 +1,287 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css');
+
+:root {
+  /* Base Colors */
+  --bg-body: #050505;
+  --bg-ambient: #09090b;
+
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-tertiary: rgba(255, 255, 255, 0.4);
+  --text-through: var(--alpha-white-30);
+
+  /* Glass Borders */
+  --glass-blur: blur(36px);
+  --glass-border: 1px solid var(--alpha-white-12);
+  --glass-border-light: 1px solid var(--alpha-white-25);
+  --glass-border-strong: 1px solid var(--alpha-white-15);
+  --glass-border-sidebar: 1px solid var(--alpha-white-05); /* Dashboard */
+  --glass-border-widget: 1px solid var(--alpha-white-08);
+
+  /* Glass Shadows */
+  --glass-shadow: 0 24px 40px -8px rgba(0, 0, 0, 0.3);
+  --glass-shadow-large: 0 24px 60px rgba(0, 0, 0, 0.4);
+
+  /* Glass Surfaces */
+  --glass-surface-base: rgba(18, 22, 33, 0.5); /* 통합된 base (0.4 ~ 0.6) */
+  --glass-surface-card: var(--alpha-white-05); /* Auth 0.03, 대시보드 0.05 */
+  --glass-surface-card-hover: var(--alpha-white-08); /* Dashboard & Onboarding */
+  --glass-surface-input: rgba(0, 0, 0, 0.2);
+  --glass-surface-input-focus: rgba(0, 0, 0, 0.35);
+  --glass-surface-sidebar: rgba(10, 15, 25, 0.4);
+  --glass-surface-main: rgba(20, 24, 36, 0.5);
+  --glass-surface-nav-hover: var(--alpha-white-05);
+  --glass-surface-nav-active: var(--alpha-white-10);
+  --glass-surface-selected: rgba(99, 102, 241, 0.1);
+  --glass-surface-ai: rgba(0, 0, 0, 0.2);
+  --widget-hover-bg: var(--alpha-white-08);
+
+  /* Buttons */
+  --btn-bg: var(--alpha-white-05);
+  --btn-hover: var(--alpha-white-15);
+  --github-btn-bg: var(--alpha-white-10);
+
+  /* Effects */
+  --accent-color: #6366f1;
+  --accent-hover: #4f46e5;
+  --svg-fill: #ffffff;
+  --gradient-text: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.7) 100%);
+  --shadow-selected: 0 10px 30px rgba(99, 102, 241, 0.2);
+  --stat-grad: linear-gradient(135deg, #fff, #a5b4fc);
+  --progress-bg: var(--alpha-white-20);
+  
+  /* Additional Badges */
+  --badge-gold: #fbbf24;
+  --badge-silver: #9ca3af;
+  --badge-bronze: #b45309;
+  --epic-bg: #ec4899;
+  --daily-bg: #3b82f6;
+
+  /* Translucent Overlays for Micro-surfaces (Dark Mode: actual rgba values) */
+  --alpha-white-02: rgba(255, 255, 255, 0.02);
+  --alpha-white-03: rgba(255, 255, 255, 0.03);
+  --alpha-white-04: rgba(255, 255, 255, 0.04);
+  --alpha-white-05: rgba(255, 255, 255, 0.05);
+  --alpha-white-06: rgba(255, 255, 255, 0.06);
+  --alpha-white-07: rgba(255, 255, 255, 0.07);
+  --alpha-white-08: rgba(255, 255, 255, 0.08);
+  --alpha-white-10: rgba(255, 255, 255, 0.10);
+  --alpha-white-12: rgba(255, 255, 255, 0.12);
+  --alpha-white-15: rgba(255, 255, 255, 0.15);
+  --alpha-white-20: rgba(255, 255, 255, 0.20);
+  --alpha-white-25: rgba(255, 255, 255, 0.25);
+  --alpha-white-30: rgba(255, 255, 255, 0.30);
+
+  /* Orbs Base (Dashboard-style large orb gradients) */
+  --orb-1-grad: radial-gradient(circle, rgba(99, 102, 241, 0.6) 0%, rgba(99, 102, 241, 0) 70%);
+  --orb-2-grad: radial-gradient(circle, rgba(168, 85, 247, 0.5) 0%, rgba(168, 85, 247, 0) 70%);
+  --orb-3-grad: radial-gradient(circle, rgba(20, 184, 166, 0.4) 0%, rgba(20, 184, 166, 0) 70%);
+
+  /* Custom Added Global Vars */
+  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --neon-glow: 0 0 20px rgba(99, 102, 241, 0.4);
+  --glass-surface-widget: rgba(30, 30, 45, 0.7);
+  color-scheme: dark;
+}
+
+/* Light Theme Overrides */
+body.light-theme {
+  --bg-body: #f1f5f9;
+  --bg-ambient: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-tertiary: #64748b;
+  --text-through: rgba(15, 23, 42, 0.5);
+
+  /* Use crisp solid borders in Light Mode instead of translucent */
+  --glass-border: 1px solid #cbd5e1;
+  --glass-border-light: 1px solid #e2e8f0;
+  --glass-border-strong: 1px solid #94a3b8;
+  --glass-border-sidebar: 1px solid #cbd5e1;
+  --glass-border-widget: 1px solid #cbd5e1;
+
+  --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --glass-shadow-large: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+
+  /* Containers use a soft grey (Slate 50) */
+  --glass-surface-sidebar: #f8fafc;
+  --glass-surface-main: #f8fafc;
+
+  /* Cards and Widgets pop out with Pure White (#ffffff) */
+  --glass-surface-base: #ffffff;
+  --glass-surface-card: #ffffff;
+  --glass-surface-widget: #ffffff;
+  
+  --glass-surface-card-hover: #f1f5f9;
+  --glass-surface-input: #ffffff;
+  --glass-surface-input-focus: #ffffff;
+  --glass-surface-nav-hover: #e2e8f0;
+  --glass-surface-nav-active: #e2e8f0;
+  --glass-surface-selected: #e0e7ff;
+  --glass-surface-ai: #ffffff;
+  --widget-hover-bg: rgba(15, 23, 42, 0.04);
+
+  --btn-bg: rgba(248, 250, 252, 0.9);
+  --btn-hover: rgba(15, 23, 42, 0.06);
+  --github-btn-bg: rgba(15, 23, 42, 0.05);
+
+  --accent-color: #6366f1;
+  --svg-fill: #0f172a;
+  --gradient-text: linear-gradient(180deg, #1e293b 0%, #475569 100%);
+  --shadow-selected: 0 10px 30px rgba(99, 102, 241, 0.15);
+  --stat-grad: linear-gradient(135deg, #1e293b, #4f46e5);
+  --progress-bg: rgba(15, 23, 42, 0.06);
+
+  --orb-1-grad: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0) 70%);
+  --orb-2-grad: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 70%);
+  --orb-3-grad: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 70%);
+
+  /* Translucent Overlays for Micro-surfaces (Light Mode: Higher opacity for better contrast) */
+  --alpha-white-02: rgba(15, 23, 42, 0.04);
+  --alpha-white-03: rgba(15, 23, 42, 0.06);
+  --alpha-white-04: rgba(15, 23, 42, 0.08);
+  --alpha-white-05: rgba(15, 23, 42, 0.1);
+  --alpha-white-06: rgba(15, 23, 42, 0.12);
+  --alpha-white-07: rgba(15, 23, 42, 0.14);
+  --alpha-white-08: rgba(15, 23, 42, 0.16);
+  --alpha-white-10: rgba(15, 23, 42, 0.2);
+  --alpha-white-12: rgba(15, 23, 42, 0.24);
+  --alpha-white-15: rgba(15, 23, 42, 0.3);
+  --alpha-white-20: rgba(15, 23, 42, 0.4);
+  --alpha-white-25: rgba(15, 23, 42, 0.5);
+  --alpha-white-30: rgba(15, 23, 42, 0.6);
+
+  /* Custom Added Global Vars (Light) */
+  --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --neon-glow: 0 0 15px rgba(79, 70, 229, 0.2);
+  --glass-surface-widget: rgba(255, 255, 255, 0.95);
+  color-scheme: light;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Pretendard Variable', sans-serif;
+  transition: background-color 0.5s ease, background 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, fill 0.5s ease, transform 0.2s ease;
+}
+
+body {
+  background-color: var(--bg-body);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--text-primary);
+  /* prevent auto margin on some browsers */
+}
+
+/* Custom Scrollbar for Webkit */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--alpha-white-10);
+  border-radius: 10px;
+}
+body.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(125, 125, 125, 0.2);
+}
+
+/* ==========================================================================
+   Premium UI/UX Animations & Effects 
+   ========================================================================== */
+
+/* 1. Staggered Fade-in-up Intro Animations */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  /* forwards 때문에 CSS Hover의 transform이 무시되는 현상을 막기 위해 backwards 사용 */
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* 지연 시간 유틸리티 (컴포넌트들이 순차적으로 나타나게 함) */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+
+/* 2. Glassmorphism Shine/Glow Effect */
+.glass-card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    var(--alpha-white-10) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: 10;
+  pointer-events: none;
+}
+
+body.light-theme .glass-card-shine::after {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%, /* 라이트 테마에선 빛반사를 더 선명하게 */
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.glass-card-shine:hover::after {
+  left: 150%;
+  transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* 3. Micro Interactions (Icon Wiggle / Float) */
+@keyframes wiggleIcon {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-10deg) scale(1.1); }
+  50% { transform: rotate(10deg) scale(1.1); }
+  75% { transform: rotate(-5deg) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.micro-wiggle_hover:hover .micro-icon {
+  animation: wiggleIcon 0.5s ease-in-out;
+}
+
+@keyframes floatGentle {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+.micro-float {
+  animation: floatGentle 3s ease-in-out infinite;
+}
